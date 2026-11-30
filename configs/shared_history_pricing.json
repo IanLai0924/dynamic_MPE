@@ -1,0 +1,63 @@
+{
+  "name": "shared-history-pricing",
+  "description": "Revised pricing comparison: both nuisances use identical full observed histories. Original DGP, R500, seeds, models and training settings preserved.",
+  "defaults": {
+    "replications": 1000,
+    "folds": 5,
+    "q_model": {
+      "hidden_width": 128,
+      "depth": 2,
+      "linear_skip": false
+    },
+    "h_model": {
+      "hidden_width": 96,
+      "depth": 2,
+      "linear_skip": false
+    },
+    "training": {
+      "epochs_q": 200,
+      "epochs_h": 200,
+      "learning_rate_q": 0.0005,
+      "learning_rate_h": 0.0005,
+      "patience": 20
+    },
+    "features": {
+      "score": "full_history",
+      "q": "full_history"
+    },
+    "seed": 20261022
+  },
+  "experiments": [
+    {
+      "design": "pricing",
+      "dgp": {
+        "horizon": 8
+      },
+      "sample_size": 5000,
+      "replications": 500,
+      "q_model": {
+        "hidden_width": 128
+      },
+      "h_model": {
+        "hidden_width": 128,
+        "depth": 3
+      },
+      "training": {
+        "epochs_q": 45,
+        "epochs_h": 60,
+        "batch_size": 1024,
+        "learning_rate_q": 0.0006,
+        "learning_rate_h": 0.0006,
+        "patience": 8
+      },
+      "features": {
+        "pool_stages": true,
+        "score": "full_history",
+        "q": "full_history"
+      },
+      "reference": {
+        "n_mc": 15000000
+      }
+    }
+  ]
+}

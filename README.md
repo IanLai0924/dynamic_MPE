@@ -2,7 +2,7 @@
 
 Replication code for [Estimating Dynamic Infinitesimal Policy Effects under Sequential Unconfoundedness](https://arxiv.org/abs/2604.05639), by I-han Lai and Stefan Wager.
 
-The notebooks study how small changes to a dynamic policy affect long-term welfare. They cover a hidden-state benchmark and a dynamic pricing experiment with unobserved customer heterogeneity and reference-price effects.
+The experiments cover a hidden-state benchmark and a dynamic pricing simulator with unobserved customer heterogeneity and reference-price effects.
 
 ## Notebooks
 
@@ -13,7 +13,20 @@ The notebooks study how small changes to a dynamic policy affect long-term welfa
 - [Horizon experiment](horizon.ipynb): the same benchmark design over horizons 2 through 30.
 - [Dynamic pricing](simulator.ipynb): a bounded-price experiment with eight periods.
 
-Each notebook is self-contained and generates its own simulated data. Run its first code cell to load the implementation and experiment settings; this cell does not start simulations. The remaining code cells run the selected experiments. The filename `T=2 .ipynb` includes a space before `.ipynb`.
+The notebooks contain imports, configuration, run cells, and results. They share the Python implementation below. Keep the repository together and open the notebooks from its root folder. The filename `T=2 .ipynb` includes a space before `.ipynb`.
+
+## Code organization
+
+- `dynamic_mpe/dgp/benchmark.py` and `pricing.py`: data-generating processes.
+- `dynamic_mpe/networks.py`: neural-network architectures.
+- `dynamic_mpe/training.py`: outcome-regression and score training.
+- `dynamic_mpe/features.py`: observed-history covariates and operator masks.
+- `dynamic_mpe/estimators.py`: cross-fitting and the four estimators.
+- `dynamic_mpe/reference.py`: numerical reference values and step comparisons.
+- `dynamic_mpe/runner.py`: replication jobs, progress, and checkpoints.
+- `configs/`: the recorded experiment settings and seeds.
+- `experiments.py`: notebook loading, execution, and result display.
+- `scripts/render_manuscript_figures.py`: manuscript plotting functions.
 
 ## Setup
 
@@ -26,42 +39,32 @@ python -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
 python -m pip install numpy scipy torch matplotlib jupyterlab
-jupyter lab "T=2 .ipynb"
+jupyter lab
 ```
 
-On Windows, activate the environment with `.venv\Scripts\activate` instead.
+On Windows, activate the environment with `.venv\Scripts\activate` instead. The numerical-library versions used for the completed experiments are recorded in `requirements-validated.txt`.
 
 ## Running the experiments
 
-**Hidden-state benchmark.** Each fixed-horizon benchmark notebook has six run cells, covering sample sizes `n = 1000, 2000, 5000` and covariate dimensions `p = 5, 10`. Each configuration uses 1,000 replications and five cross-fitting folds. Run only the cells you need, for example:
+Run the import and configuration cells first, then the experiment cells you need, followed by the results cell. Run cells use the full paper settings and can take substantial time. `workers=1` runs one replication at a time; increase it for parallel CPU runs.
 
-```python
-out = run_configuration(n=1000, p=5, workers=1)
-```
+**Hidden-state benchmark.** Each fixed-horizon notebook contains six run cells for `n = 1000, 2000, 5000` and `p = 5, 10`. Each configuration uses 1,000 replications and five cross-fitting folds.
 
-**Dynamic pricing.** Open `simulator.ipynb` and run the implementation cell, followed by the experiment cell. The supplied configuration uses `T = 8`, `n = 5000`, 500 replications, and five folds:
+**Dynamic pricing.** Use `simulator.ipynb`: `T = 8`, `n = 5000`, 500 replications, and five folds. The results section also generates the pricing boxplot and histograms.
 
-```python
-out = run_pricing(workers=1)
-```
+**Horizon experiment.** Use `horizon.ipynb`: `T = 2, 3, 5, 10, 15, 20, 30`, `n = 1000`, `p = 5`, discounts `1` and `0.99`, and 200 replications per configuration. This uses the same benchmark DGP.
 
-**Horizon experiment.** Open [horizon.ipynb](horizon.ipynb), run the implementation cell, then its experiment cell. The experiment cell calls:
+The JSON files in `configs/` contain the complete settings. The notebooks load these files without changing configuration IDs or seeds. Models, training, data generation, and reference calculations are unchanged from the completed experiments.
 
-```python
-out = run_horizon_study(workers=1)
-```
-
-This uses the same benchmark design, with `T = 2, 3, 5, 10, 15, 20, 30`, `n = 1000`, `p = 5`, discounts `1` and `0.99`, and 200 replications per configuration.
-
-Horizon summaries and figures are saved under `results/horizon-study/`.
-
-The run cells use the full paper settings and can take substantial time. For a quick installation check, load the first cell and run this separate, reduced configuration:
+For a quick installation check, run this reduced example from the repository folder:
 
 ```python
 from copy import deepcopy
 from dynamic_mpe.config import fingerprint
+from experiments import load_study, run_experiment, show_results
 
-check = deepcopy(CONFIGURATIONS[0])
+suite, configurations = load_study("benchmark", horizon=2)
+check = deepcopy(configurations[0])
 check["sample_size"] = 40
 check["replications"] = 2
 check["folds"] = 2
@@ -70,21 +73,20 @@ check["reference"].update(n_mc=200, batch_size=100, steps=[0.0125])
 check["config_id"] = "installation-check-" + fingerprint(
     {key: value for key, value in check.items() if key != "config_id"}
 )
-
-out = run_suite(SUITE, [check], "installation-check/" + check["config_id"], workers=1)
+output_dir = "installation-check/" + check["config_id"]
+status = run_experiment(suite, [check], output_dir, workers=1)
+show_results(output_dir)
 ```
 
-This check does not reproduce the paper's results. To change the full-run settings, edit the corresponding entry in `CONFIGURATIONS` and use a new output directory. The default runs use CPU; `workers` controls the number of independent replication processes.
+This check does not reproduce the paper's results. For changed settings, use a new output directory.
 
-Results, tables, progress records, and figures are saved under `results/` by default. Each run has a separate directory. Repeating a command with the same settings resumes its completed replications. Pass `output_dir` to choose another location.
+## Results
 
-## Estimators and implementation
+Each run saves estimates, tables, figures, and progress records in a separate directory under `results/`. Repeating a run with the same settings resumes completed replications. The horizon study writes to `results/horizon-study/`; pricing writes to `results/pricing/`.
 
-The experiments compare Direct, SRW, ASRW, and ASRW with oracle score. The last comparator uses the same fitted outcome regressions as feasible ASRW and replaces only the learned score.
+The four estimators are Direct, SRW, ASRW, and ASRW with oracle score. Both nuisance learners use the same full observed history and current action. ASRW with oracle score retains the fitted outcome regression and replaces only the learned score.
 
-Both nuisance learners use the same full observed history and current action. The fixed-horizon benchmark uses two-hidden-layer networks of widths 128 for the outcome regression and 96 for the score. Pricing pools stages and uses widths 128, with two hidden layers for the outcome regression and three for the score. The embedded settings also specify the training parameters and seeds.
-
-The reference uses a right-sided finite difference with step `0.0125`, based on 5,000,000 simulated trajectories for each benchmark reference and 15,000,000 for pricing. Baseline and perturbed trajectories use the same random draws. The code also computes step comparisons and an independent exact-score check. For pricing, the shift is applied to the latent Gaussian price before clipping; the estimator uses the corresponding interior derivative and endpoint scores. Standard errors are computed from complete trajectory contributions.
+The reference uses a right-sided finite difference with step `0.0125`, based on 5,000,000 simulated trajectories for each benchmark reference and 15,000,000 for pricing. Baseline and perturbed trajectories use the same random draws. The code also computes step comparisons and an independent exact-score check. For pricing, the shift is applied to the latent Gaussian price before clipping. Standard errors use complete trajectory contributions.
 
 ## Citation
 
