@@ -9,7 +9,7 @@ The notebooks study how small changes to a dynamic policy affect long-term welfa
 - [T = 2](T%3D2%20.ipynb): hidden-state benchmark with two periods.
 - [T = 3](T%3D3.ipynb): hidden-state benchmark with three periods.
 - [T = 5](T%3D5.ipynb): hidden-state benchmark with five periods.
-- [T = 10](T%3D10.ipynb): hidden-state benchmark with ten periods, with access to the longer-horizon study.
+- [T = 10 and horizon experiment](T%3D10.ipynb): fixed-horizon benchmark with ten periods, followed by the horizon experiment with T up to 30.
 - [Dynamic pricing](simulator.ipynb): a bounded-price experiment with eight periods.
 
 Each notebook is self-contained and generates its own simulated data. Run its first code cell to load the implementation and experiment settings; this cell does not start simulations. The remaining code cells run the selected experiments. The filename `T=2 .ipynb` includes a space before `.ipynb`.
@@ -44,13 +44,15 @@ out = run_configuration(n=1000, p=5, workers=1)
 out = run_pricing(workers=1)
 ```
 
-**Longer horizons.** After loading the first cell of a benchmark notebook, run the following in a new cell:
+**Horizon experiment.** Open [T=10.ipynb](T%3D10.ipynb), run the first implementation cell, then go to the **Horizon experiment** section at the end and run its code cell. The six fixed-horizon benchmark run cells in between can be skipped. The horizon cell calls:
 
 ```python
 out = run_horizon_study(workers=1)
 ```
 
 This uses the same benchmark design, with `T = 2, 3, 5, 10, 15, 20, 30`, `n = 1000`, `p = 5`, discounts `1` and `0.99`, and 200 replications per configuration.
+
+Horizon summaries and figures are saved under `results/horizon-study/`. The first implementation cell of each other benchmark notebook also defines `run_horizon_study`.
 
 The run cells use the full paper settings and can take substantial time. For a quick installation check, load the first cell and run this separate, reduced configuration:
 
