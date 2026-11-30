@@ -1,0 +1,2675 @@
+[
+  {
+    "design": "benchmark",
+    "T": 2,
+    "p": 5,
+    "gamma": 0.99,
+    "estimate": 2.9566241975751426,
+    "mc_se": 0.00043561069401292895,
+    "step": 0.0125,
+    "n_mc": 5000000,
+    "seed": 1000999,
+    "batch_size": 25000,
+    "method": "paired positive forward difference",
+    "common_random_numbers": true,
+    "dgp": {
+      "horizon": 2,
+      "dimension": 5,
+      "gamma": 0.99,
+      "sigma_A": 1.0,
+      "initial_hidden_loading": 0.75,
+      "initial_observation_noise": 0.6,
+      "initial_hidden_plus_probability": 0.5,
+      "policy_intercept": 0.1,
+      "policy_state": 0.35,
+      "policy_previous_action": 0.15,
+      "initial_previous_action": 0.0,
+      "rho_X": 0.65,
+      "beta_A_to_X": 0.2,
+      "sigma_X": 1.0,
+      "hidden_drift": 0.85,
+      "hidden_intercept": 0.0,
+      "hidden_persistence": 1.0,
+      "hidden_x_effect": 0.8,
+      "loading_decay": 0.5,
+      "reward_intercept": 1.0,
+      "reward_state": 1.0,
+      "reward_action": 1.25,
+      "reward_hidden": 0.75,
+      "reward_action_hidden": 0.5,
+      "sigma_R": 1.0,
+      "reward_clip": 10.0
+    },
+    "step_grid": [
+      {
+        "step": 0.1,
+        "estimate": 2.9564742283575574,
+        "mc_se": 0.00043558674055956816,
+        "difference_to_smallest_step": -0.00014996921758525517,
+        "difference_mc_se": 6.201805533749147e-06
+      },
+      {
+        "step": 0.05,
+        "estimate": 2.956565919201169,
+        "mc_se": 0.0004356016225141043,
+        "difference_to_smallest_step": -5.8278373973763564e-05,
+        "difference_mc_se": 3.643064355626461e-06
+      },
+      {
+        "step": 0.025,
+        "estimate": 2.9566056949302433,
+        "mc_se": 0.00043560792043569426,
+        "difference_to_smallest_step": -1.8502644899331955e-05,
+        "difference_mc_se": 1.7423111953949927e-06
+      },
+      {
+        "step": 0.0125,
+        "estimate": 2.9566241975751426,
+        "mc_se": 0.00043561069401292895,
+        "difference_to_smallest_step": 0.0,
+        "difference_mc_se": 0.0
+      }
+    ],
+    "covariance_of_means": [
+      [
+        1.8973580855130854e-07,
+        1.8973546181557947e-07,
+        1.8973064743945534e-07,
+        1.8972701144892786e-07
+      ],
+      [
+        1.8973546181557947e-07,
+        1.8974877353692022e-07,
+        1.897486165655761e-07,
+        1.897460891787233e-07
+      ],
+      [
+        1.8973064743945534e-07,
+        1.897486165655761e-07,
+        1.8975426034631014e-07,
+        1.8975395071821707e-07
+      ],
+      [
+        1.8972701144892786e-07,
+        1.897460891787233e-07,
+        1.8975395071821707e-07,
+        1.897566767384256e-07
+      ]
+    ],
+    "note": "Monte Carlo uncertainty is reported separately from finite-step approximation error.",
+    "independent_score_check": {
+      "estimate": 2.962121038252056,
+      "mc_se": 0.0026569379958136454,
+      "n_mc": 5000000,
+      "seed": 397138129,
+      "batch_size": 25000,
+      "method": "baseline exact-score derivative",
+      "contribution_variance": 35.29659756799115,
+      "dgp": {
+        "horizon": 2,
+        "dimension": 5,
+        "gamma": 0.99,
+        "sigma_A": 1.0,
+        "initial_hidden_loading": 0.75,
+        "initial_observation_noise": 0.6,
+        "initial_hidden_plus_probability": 0.5,
+        "policy_intercept": 0.1,
+        "policy_state": 0.35,
+        "policy_previous_action": 0.15,
+        "initial_previous_action": 0.0,
+        "rho_X": 0.65,
+        "beta_A_to_X": 0.2,
+        "sigma_X": 1.0,
+        "hidden_drift": 0.85,
+        "hidden_intercept": 0.0,
+        "hidden_persistence": 1.0,
+        "hidden_x_effect": 0.8,
+        "loading_decay": 0.5,
+        "reward_intercept": 1.0,
+        "reward_state": 1.0,
+        "reward_action": 1.25,
+        "reward_hidden": 0.75,
+        "reward_action_hidden": 0.5,
+        "sigma_R": 1.0,
+        "reward_clip": 10.0
+      }
+    },
+    "forward_minus_score_check": -0.0054968406769133615,
+    "difference_mc_se": 0.002692410850954337,
+    "cache_key": "cdf228b9afdc0de65502"
+  },
+  {
+    "design": "benchmark",
+    "T": 2,
+    "p": 10,
+    "gamma": 0.99,
+    "estimate": 2.9575646226047496,
+    "mc_se": 0.0004318937199347981,
+    "step": 0.0125,
+    "n_mc": 5000000,
+    "seed": 1000999,
+    "batch_size": 25000,
+    "method": "paired positive forward difference",
+    "common_random_numbers": true,
+    "dgp": {
+      "horizon": 2,
+      "dimension": 10,
+      "gamma": 0.99,
+      "sigma_A": 1.0,
+      "initial_hidden_loading": 0.75,
+      "initial_observation_noise": 0.6,
+      "initial_hidden_plus_probability": 0.5,
+      "policy_intercept": 0.1,
+      "policy_state": 0.35,
+      "policy_previous_action": 0.15,
+      "initial_previous_action": 0.0,
+      "rho_X": 0.65,
+      "beta_A_to_X": 0.2,
+      "sigma_X": 1.0,
+      "hidden_drift": 0.85,
+      "hidden_intercept": 0.0,
+      "hidden_persistence": 1.0,
+      "hidden_x_effect": 0.8,
+      "loading_decay": 0.5,
+      "reward_intercept": 1.0,
+      "reward_state": 1.0,
+      "reward_action": 1.25,
+      "reward_hidden": 0.75,
+      "reward_action_hidden": 0.5,
+      "sigma_R": 1.0,
+      "reward_clip": 10.0
+    },
+    "step_grid": [
+      {
+        "step": 0.1,
+        "estimate": 2.9574878267650266,
+        "mc_se": 0.00043188283076104743,
+        "difference_to_smallest_step": -7.679583972297621e-05,
+        "difference_mc_se": 4.430809546211336e-06
+      },
+      {
+        "step": 0.05,
+        "estimate": 2.9575348601257656,
+        "mc_se": 0.00043188932202394204,
+        "difference_to_smallest_step": -2.9762478984007856e-05,
+        "difference_mc_se": 2.5850570425139142e-06
+      },
+      {
+        "step": 0.025,
+        "estimate": 2.957555960862112,
+        "mc_se": 0.00043189227489449613,
+        "difference_to_smallest_step": -8.661742637805503e-06,
+        "difference_mc_se": 1.1625068395668616e-06
+      },
+      {
+        "step": 0.0125,
+        "estimate": 2.9575646226047496,
+        "mc_se": 0.0004318937199347981,
+        "difference_to_smallest_step": 0.0,
+        "difference_mc_se": 0.0
+      }
+    ],
+    "covariance_of_means": [
+      [
+        1.8652277950617556e-07,
+        1.8652207025046195e-07,
+        1.8651940555019225e-07,
+        1.865176663760293e-07
+      ],
+      [
+        1.8652207025046195e-07,
+        1.865283864783003e-07,
+        1.8652812135681644e-07,
+        1.8652694463875252e-07
+      ],
+      [
+        1.8651940555019225e-07,
+        1.8652812135681644e-07,
+        1.86530937113543e-07,
+        1.8653088550525438e-07
+      ],
+      [
+        1.865176663760293e-07,
+        1.8652694463875252e-07,
+        1.8653088550525438e-07,
+        1.865321853191178e-07
+      ]
+    ],
+    "note": "Monte Carlo uncertainty is reported separately from finite-step approximation error.",
+    "independent_score_check": {
+      "estimate": 2.956870953669932,
+      "mc_se": 0.002511577393574841,
+      "n_mc": 5000000,
+      "seed": 397138129,
+      "batch_size": 25000,
+      "method": "baseline exact-score derivative",
+      "contribution_variance": 31.54010501958096,
+      "dgp": {
+        "horizon": 2,
+        "dimension": 10,
+        "gamma": 0.99,
+        "sigma_A": 1.0,
+        "initial_hidden_loading": 0.75,
+        "initial_observation_noise": 0.6,
+        "initial_hidden_plus_probability": 0.5,
+        "policy_intercept": 0.1,
+        "policy_state": 0.35,
+        "policy_previous_action": 0.15,
+        "initial_previous_action": 0.0,
+        "rho_X": 0.65,
+        "beta_A_to_X": 0.2,
+        "sigma_X": 1.0,
+        "hidden_drift": 0.85,
+        "hidden_intercept": 0.0,
+        "hidden_persistence": 1.0,
+        "hidden_x_effect": 0.8,
+        "loading_decay": 0.5,
+        "reward_intercept": 1.0,
+        "reward_state": 1.0,
+        "reward_action": 1.25,
+        "reward_hidden": 0.75,
+        "reward_action_hidden": 0.5,
+        "sigma_R": 1.0,
+        "reward_clip": 10.0
+      }
+    },
+    "forward_minus_score_check": 0.0006936689348178149,
+    "difference_mc_se": 0.0025484413254448905,
+    "cache_key": "b8f47b7a22f5d83fe327"
+  },
+  {
+    "design": "benchmark",
+    "T": 3,
+    "p": 5,
+    "gamma": 0.99,
+    "estimate": 4.978053500768801,
+    "mc_se": 0.0014295927334278162,
+    "step": 0.0125,
+    "n_mc": 5000000,
+    "seed": 1000999,
+    "batch_size": 25000,
+    "method": "paired positive forward difference",
+    "common_random_numbers": true,
+    "dgp": {
+      "horizon": 3,
+      "dimension": 5,
+      "gamma": 0.99,
+      "sigma_A": 1.0,
+      "initial_hidden_loading": 0.75,
+      "initial_observation_noise": 0.6,
+      "initial_hidden_plus_probability": 0.5,
+      "policy_intercept": 0.1,
+      "policy_state": 0.35,
+      "policy_previous_action": 0.15,
+      "initial_previous_action": 0.0,
+      "rho_X": 0.65,
+      "beta_A_to_X": 0.2,
+      "sigma_X": 1.0,
+      "hidden_drift": 0.85,
+      "hidden_intercept": 0.0,
+      "hidden_persistence": 1.0,
+      "hidden_x_effect": 0.8,
+      "loading_decay": 0.5,
+      "reward_intercept": 1.0,
+      "reward_state": 1.0,
+      "reward_action": 1.25,
+      "reward_hidden": 0.75,
+      "reward_action_hidden": 0.5,
+      "sigma_R": 1.0,
+      "reward_clip": 10.0
+    },
+    "step_grid": [
+      {
+        "step": 0.1,
+        "estimate": 4.979652428345035,
+        "mc_se": 0.000785945233682121,
+        "difference_to_smallest_step": 0.0015989275762340327,
+        "difference_mc_se": 0.001196665953521231
+      },
+      {
+        "step": 0.05,
+        "estimate": 4.978441982547735,
+        "mc_se": 0.0009045386614045629,
+        "difference_to_smallest_step": 0.0003884817789341355,
+        "difference_mc_se": 0.0011060891700998966
+      },
+      {
+        "step": 0.025,
+        "estimate": 4.977369934107038,
+        "mc_se": 0.0010998751542071184,
+        "difference_to_smallest_step": -0.0006835666617623914,
+        "difference_mc_se": 0.0008936726433869925
+      },
+      {
+        "step": 0.0125,
+        "estimate": 4.978053500768801,
+        "mc_se": 0.0014295927334278162,
+        "difference_to_smallest_step": 0.0,
+        "difference_mc_se": 0.0
+      }
+    ],
+    "covariance_of_means": [
+      [
+        6.177099103476437e-07,
+        6.141725443109212e-07,
+        6.100394167469141e-07,
+        6.147179447501911e-07
+      ],
+      [
+        6.141725443109212e-07,
+        8.181901899755586e-07,
+        8.102338068655394e-07,
+        8.19246160616448e-07
+      ],
+      [
+        6.100394167469141e-07,
+        8.102338068655394e-07,
+        1.2097253548421325e-06,
+        1.2274049723867266e-06
+      ],
+      [
+        6.147179447501911e-07,
+        8.19246160616448e-07,
+        1.2274049723867266e-06,
+        2.0437353834696155e-06
+      ]
+    ],
+    "note": "Monte Carlo uncertainty is reported separately from finite-step approximation error.",
+    "independent_score_check": {
+      "estimate": 4.9826377539982705,
+      "mc_se": 0.004378489867691415,
+      "n_mc": 5000000,
+      "seed": 397138129,
+      "batch_size": 25000,
+      "method": "baseline exact-score derivative",
+      "contribution_variance": 95.85586760738195,
+      "dgp": {
+        "horizon": 3,
+        "dimension": 5,
+        "gamma": 0.99,
+        "sigma_A": 1.0,
+        "initial_hidden_loading": 0.75,
+        "initial_observation_noise": 0.6,
+        "initial_hidden_plus_probability": 0.5,
+        "policy_intercept": 0.1,
+        "policy_state": 0.35,
+        "policy_previous_action": 0.15,
+        "initial_previous_action": 0.0,
+        "rho_X": 0.65,
+        "beta_A_to_X": 0.2,
+        "sigma_X": 1.0,
+        "hidden_drift": 0.85,
+        "hidden_intercept": 0.0,
+        "hidden_persistence": 1.0,
+        "hidden_x_effect": 0.8,
+        "loading_decay": 0.5,
+        "reward_intercept": 1.0,
+        "reward_state": 1.0,
+        "reward_action": 1.25,
+        "reward_hidden": 0.75,
+        "reward_action_hidden": 0.5,
+        "sigma_R": 1.0,
+        "reward_clip": 10.0
+      }
+    },
+    "forward_minus_score_check": -0.004584253229469759,
+    "difference_mc_se": 0.004605964492367044,
+    "cache_key": "305ff6e80ef05919b7dc"
+  },
+  {
+    "design": "benchmark",
+    "T": 3,
+    "p": 10,
+    "gamma": 0.99,
+    "estimate": 4.982489202752758,
+    "mc_se": 0.0014230258484523692,
+    "step": 0.0125,
+    "n_mc": 5000000,
+    "seed": 1000999,
+    "batch_size": 25000,
+    "method": "paired positive forward difference",
+    "common_random_numbers": true,
+    "dgp": {
+      "horizon": 3,
+      "dimension": 10,
+      "gamma": 0.99,
+      "sigma_A": 1.0,
+      "initial_hidden_loading": 0.75,
+      "initial_observation_noise": 0.6,
+      "initial_hidden_plus_probability": 0.5,
+      "policy_intercept": 0.1,
+      "policy_state": 0.35,
+      "policy_previous_action": 0.15,
+      "initial_previous_action": 0.0,
+      "rho_X": 0.65,
+      "beta_A_to_X": 0.2,
+      "sigma_X": 1.0,
+      "hidden_drift": 0.85,
+      "hidden_intercept": 0.0,
+      "hidden_persistence": 1.0,
+      "hidden_x_effect": 0.8,
+      "loading_decay": 0.5,
+      "reward_intercept": 1.0,
+      "reward_state": 1.0,
+      "reward_action": 1.25,
+      "reward_hidden": 0.75,
+      "reward_action_hidden": 0.5,
+      "sigma_R": 1.0,
+      "reward_clip": 10.0
+    },
+    "step_grid": [
+      {
+        "step": 0.1,
+        "estimate": 4.986607537996404,
+        "mc_se": 0.0007857528938266936,
+        "difference_to_smallest_step": 0.004118335243646243,
+        "difference_mc_se": 0.0012015119524856456
+      },
+      {
+        "step": 0.05,
+        "estimate": 4.984544786595777,
+        "mc_se": 0.0009073413574777563,
+        "difference_to_smallest_step": 0.002055583843018738,
+        "difference_mc_se": 0.001114276842696165
+      },
+      {
+        "step": 0.025,
+        "estimate": 4.983396370606148,
+        "mc_se": 0.001110006781299456,
+        "difference_to_smallest_step": 0.0009071678533905114,
+        "difference_mc_se": 0.0009144690508172289
+      },
+      {
+        "step": 0.0125,
+        "estimate": 4.982489202752758,
+        "mc_se": 0.0014230258484523692,
+        "difference_to_smallest_step": 0.0,
+        "difference_mc_se": 0.0
+      }
+    ],
+    "covariance_of_means": [
+      [
+        6.174076101570232e-07,
+        6.095654046757656e-07,
+        6.048086357665109e-07,
+        5.993896017773699e-07
+      ],
+      [
+        6.095654046757656e-07,
+        8.232683389895774e-07,
+        8.141655436974503e-07,
+        8.033290110921142e-07
+      ],
+      [
+        6.048086357665109e-07,
+        8.141655436974503e-07,
+        1.2321150545307786e-06,
+        1.2104319874959e-06
+      ],
+      [
+        5.993896017773699e-07,
+        8.033290110921142e-07,
+        1.2104319874959e-06,
+        2.025002565363585e-06
+      ]
+    ],
+    "note": "Monte Carlo uncertainty is reported separately from finite-step approximation error.",
+    "independent_score_check": {
+      "estimate": 4.983553475247894,
+      "mc_se": 0.004058149243924254,
+      "n_mc": 5000000,
+      "seed": 397138129,
+      "batch_size": 25000,
+      "method": "baseline exact-score derivative",
+      "contribution_variance": 82.34287642981496,
+      "dgp": {
+        "horizon": 3,
+        "dimension": 10,
+        "gamma": 0.99,
+        "sigma_A": 1.0,
+        "initial_hidden_loading": 0.75,
+        "initial_observation_noise": 0.6,
+        "initial_hidden_plus_probability": 0.5,
+        "policy_intercept": 0.1,
+        "policy_state": 0.35,
+        "policy_previous_action": 0.15,
+        "initial_previous_action": 0.0,
+        "rho_X": 0.65,
+        "beta_A_to_X": 0.2,
+        "sigma_X": 1.0,
+        "hidden_drift": 0.85,
+        "hidden_intercept": 0.0,
+        "hidden_persistence": 1.0,
+        "hidden_x_effect": 0.8,
+        "loading_decay": 0.5,
+        "reward_intercept": 1.0,
+        "reward_state": 1.0,
+        "reward_action": 1.25,
+        "reward_hidden": 0.75,
+        "reward_action_hidden": 0.5,
+        "sigma_R": 1.0,
+        "reward_clip": 10.0
+      }
+    },
+    "forward_minus_score_check": -0.001064272495136187,
+    "difference_mc_se": 0.004300416009100349,
+    "cache_key": "c29e926dfed414cd7af9"
+  },
+  {
+    "design": "benchmark",
+    "T": 5,
+    "p": 5,
+    "gamma": 0.99,
+    "estimate": 9.776802920775038,
+    "mc_se": 0.0052732473810873535,
+    "step": 0.0125,
+    "n_mc": 5000000,
+    "seed": 1000999,
+    "batch_size": 25000,
+    "method": "paired positive forward difference",
+    "common_random_numbers": true,
+    "dgp": {
+      "horizon": 5,
+      "dimension": 5,
+      "gamma": 0.99,
+      "sigma_A": 1.0,
+      "initial_hidden_loading": 0.75,
+      "initial_observation_noise": 0.6,
+      "initial_hidden_plus_probability": 0.5,
+      "policy_intercept": 0.1,
+      "policy_state": 0.35,
+      "policy_previous_action": 0.15,
+      "initial_previous_action": 0.0,
+      "rho_X": 0.65,
+      "beta_A_to_X": 0.2,
+      "sigma_X": 1.0,
+      "hidden_drift": 0.85,
+      "hidden_intercept": 0.0,
+      "hidden_persistence": 1.0,
+      "hidden_x_effect": 0.8,
+      "loading_decay": 0.5,
+      "reward_intercept": 1.0,
+      "reward_state": 1.0,
+      "reward_action": 1.25,
+      "reward_hidden": 0.75,
+      "reward_action_hidden": 0.5,
+      "sigma_R": 1.0,
+      "reward_clip": 10.0
+    },
+    "step_grid": [
+      {
+        "step": 0.1,
+        "estimate": 9.795085168457453,
+        "mc_se": 0.0021254002898225257,
+        "difference_to_smallest_step": 0.018282247682414265,
+        "difference_mc_se": 0.0048456235820052915
+      },
+      {
+        "step": 0.05,
+        "estimate": 9.78567423514037,
+        "mc_se": 0.002796713329811627,
+        "difference_to_smallest_step": 0.008871314365331173,
+        "difference_mc_se": 0.004482932223064204
+      },
+      {
+        "step": 0.025,
+        "estimate": 9.777303530942644,
+        "mc_se": 0.003780695833660884,
+        "difference_to_smallest_step": 0.0005006101676059416,
+        "difference_mc_se": 0.003634260881236394
+      },
+      {
+        "step": 0.0125,
+        "estimate": 9.776802920775038,
+        "mc_se": 0.0052732473810873535,
+        "difference_to_smallest_step": 0.0,
+        "difference_mc_se": 0.0
+      }
+    ],
+    "covariance_of_means": [
+      [
+        4.5173263919776756e-06,
+        4.447939733716116e-06,
+        4.37907471869671e-06,
+        4.422198217818258e-06
+      ],
+      [
+        4.447939733716116e-06,
+        7.821605449146037e-06,
+        7.685061509540547e-06,
+        7.766031037351652e-06
+      ],
+      [
+        4.37907471869671e-06,
+        7.685061509540547e-06,
+        1.4293660986660766e-05,
+        1.4446473387960132e-05
+      ],
+      [
+        4.422198217818258e-06,
+        7.766031037351652e-06,
+        1.4446473387960132e-05,
+        2.7807137942144628e-05
+      ]
+    ],
+    "note": "Monte Carlo uncertainty is reported separately from finite-step approximation error.",
+    "independent_score_check": {
+      "estimate": 9.778430021475192,
+      "mc_se": 0.008690147256736834,
+      "n_mc": 5000000,
+      "seed": 397138129,
+      "batch_size": 25000,
+      "method": "baseline exact-score derivative",
+      "contribution_variance": 377.59329671885354,
+      "dgp": {
+        "horizon": 5,
+        "dimension": 5,
+        "gamma": 0.99,
+        "sigma_A": 1.0,
+        "initial_hidden_loading": 0.75,
+        "initial_observation_noise": 0.6,
+        "initial_hidden_plus_probability": 0.5,
+        "policy_intercept": 0.1,
+        "policy_state": 0.35,
+        "policy_previous_action": 0.15,
+        "initial_previous_action": 0.0,
+        "rho_X": 0.65,
+        "beta_A_to_X": 0.2,
+        "sigma_X": 1.0,
+        "hidden_drift": 0.85,
+        "hidden_intercept": 0.0,
+        "hidden_persistence": 1.0,
+        "hidden_x_effect": 0.8,
+        "loading_decay": 0.5,
+        "reward_intercept": 1.0,
+        "reward_state": 1.0,
+        "reward_action": 1.25,
+        "reward_hidden": 0.75,
+        "reward_action_hidden": 0.5,
+        "sigma_R": 1.0,
+        "reward_clip": 10.0
+      }
+    },
+    "forward_minus_score_check": -0.0016271007001531501,
+    "difference_mc_se": 0.010164929772798008,
+    "cache_key": "c327c298ab00b37513ff"
+  },
+  {
+    "design": "benchmark",
+    "T": 5,
+    "p": 10,
+    "gamma": 0.99,
+    "estimate": 9.78097298488804,
+    "mc_se": 0.004957525481899425,
+    "step": 0.0125,
+    "n_mc": 5000000,
+    "seed": 1000999,
+    "batch_size": 25000,
+    "method": "paired positive forward difference",
+    "common_random_numbers": true,
+    "dgp": {
+      "horizon": 5,
+      "dimension": 10,
+      "gamma": 0.99,
+      "sigma_A": 1.0,
+      "initial_hidden_loading": 0.75,
+      "initial_observation_noise": 0.6,
+      "initial_hidden_plus_probability": 0.5,
+      "policy_intercept": 0.1,
+      "policy_state": 0.35,
+      "policy_previous_action": 0.15,
+      "initial_previous_action": 0.0,
+      "rho_X": 0.65,
+      "beta_A_to_X": 0.2,
+      "sigma_X": 1.0,
+      "hidden_drift": 0.85,
+      "hidden_intercept": 0.0,
+      "hidden_persistence": 1.0,
+      "hidden_x_effect": 0.8,
+      "loading_decay": 0.5,
+      "reward_intercept": 1.0,
+      "reward_state": 1.0,
+      "reward_action": 1.25,
+      "reward_hidden": 0.75,
+      "reward_action_hidden": 0.5,
+      "sigma_R": 1.0,
+      "reward_clip": 10.0
+    },
+    "step_grid": [
+      {
+        "step": 0.1,
+        "estimate": 9.805794897887065,
+        "mc_se": 0.002027446047374868,
+        "difference_to_smallest_step": 0.02482191299902503,
+        "difference_mc_se": 0.004562340177929149
+      },
+      {
+        "step": 0.05,
+        "estimate": 9.791493577776128,
+        "mc_se": 0.002653521127935528,
+        "difference_to_smallest_step": 0.010520592888088487,
+        "difference_mc_se": 0.004223685970205696
+      },
+      {
+        "step": 0.025,
+        "estimate": 9.785367395231425,
+        "mc_se": 0.00359271425352048,
+        "difference_to_smallest_step": 0.004394410343385502,
+        "difference_mc_se": 0.0034527185640320494
+      },
+      {
+        "step": 0.0125,
+        "estimate": 9.78097298488804,
+        "mc_se": 0.004957525481899425,
+        "difference_to_smallest_step": 0.0,
+        "difference_mc_se": 0.0
+      }
+    ],
+    "covariance_of_means": [
+      [
+        4.1105374750159754e-06,
+        4.014353878150176e-06,
+        3.9662891846012276e-06,
+        3.9363242397757656e-06
+      ],
+      [
+        4.014353878150176e-06,
+        7.0411743764002364e-06,
+        6.950308683389602e-06,
+        6.889355052584969e-06
+      ],
+      [
+        3.9662891846012276e-06,
+        6.950308683389602e-06,
+        1.290759570744922e-05,
+        1.2781694564359906e-05
+      ],
+      [
+        3.9363242397757656e-06,
+        6.889355052584969e-06,
+        1.2781694564359906e-05,
+        2.457705890368213e-05
+      ]
+    ],
+    "note": "Monte Carlo uncertainty is reported separately from finite-step approximation error.",
+    "independent_score_check": {
+      "estimate": 9.782347702030808,
+      "mc_se": 0.007827302728946963,
+      "n_mc": 5000000,
+      "seed": 397138129,
+      "batch_size": 25000,
+      "method": "baseline exact-score derivative",
+      "contribution_variance": 306.3333400529029,
+      "dgp": {
+        "horizon": 5,
+        "dimension": 10,
+        "gamma": 0.99,
+        "sigma_A": 1.0,
+        "initial_hidden_loading": 0.75,
+        "initial_observation_noise": 0.6,
+        "initial_hidden_plus_probability": 0.5,
+        "policy_intercept": 0.1,
+        "policy_state": 0.35,
+        "policy_previous_action": 0.15,
+        "initial_previous_action": 0.0,
+        "rho_X": 0.65,
+        "beta_A_to_X": 0.2,
+        "sigma_X": 1.0,
+        "hidden_drift": 0.85,
+        "hidden_intercept": 0.0,
+        "hidden_persistence": 1.0,
+        "hidden_x_effect": 0.8,
+        "loading_decay": 0.5,
+        "reward_intercept": 1.0,
+        "reward_state": 1.0,
+        "reward_action": 1.25,
+        "reward_hidden": 0.75,
+        "reward_action_hidden": 0.5,
+        "sigma_R": 1.0,
+        "reward_clip": 10.0
+      }
+    },
+    "forward_minus_score_check": -0.001374717142768489,
+    "difference_mc_se": 0.009265188984271325,
+    "cache_key": "bb490427d984a9604fb6"
+  },
+  {
+    "design": "benchmark",
+    "T": 10,
+    "p": 5,
+    "gamma": 0.99,
+    "estimate": 24.880205799235306,
+    "mc_se": 0.022739918126731505,
+    "step": 0.0125,
+    "n_mc": 5000000,
+    "seed": 1000999,
+    "batch_size": 25000,
+    "method": "paired positive forward difference",
+    "common_random_numbers": true,
+    "dgp": {
+      "horizon": 10,
+      "dimension": 5,
+      "gamma": 0.99,
+      "sigma_A": 1.0,
+      "initial_hidden_loading": 0.75,
+      "initial_observation_noise": 0.6,
+      "initial_hidden_plus_probability": 0.5,
+      "policy_intercept": 0.1,
+      "policy_state": 0.35,
+      "policy_previous_action": 0.15,
+      "initial_previous_action": 0.0,
+      "rho_X": 0.65,
+      "beta_A_to_X": 0.2,
+      "sigma_X": 1.0,
+      "hidden_drift": 0.85,
+      "hidden_intercept": 0.0,
+      "hidden_persistence": 1.0,
+      "hidden_x_effect": 0.8,
+      "loading_decay": 0.5,
+      "reward_intercept": 1.0,
+      "reward_state": 1.0,
+      "reward_action": 1.25,
+      "reward_hidden": 0.75,
+      "reward_action_hidden": 0.5,
+      "sigma_R": 1.0,
+      "reward_clip": 10.0
+    },
+    "step_grid": [
+      {
+        "step": 0.1,
+        "estimate": 24.984295548902402,
+        "mc_se": 0.008342763301337439,
+        "difference_to_smallest_step": 0.1040897496670965,
+        "difference_mc_se": 0.02123982676010566
+      },
+      {
+        "step": 0.05,
+        "estimate": 24.929654727752833,
+        "mc_se": 0.011570452915441525,
+        "difference_to_smallest_step": 0.04944892851752769,
+        "difference_mc_se": 0.01966910900645237
+      },
+      {
+        "step": 0.025,
+        "estimate": 24.898403490109207,
+        "mc_se": 0.016166202073166713,
+        "difference_to_smallest_step": 0.018197690873900996,
+        "difference_mc_se": 0.01605256840806575
+      },
+      {
+        "step": 0.0125,
+        "estimate": 24.880205799235306,
+        "mc_se": 0.022739918126731505,
+        "difference_to_smallest_step": 0.0,
+        "difference_mc_se": 0.0
+      }
+    ],
+    "covariance_of_means": [
+      [
+        6.960169950214276e-05,
+        6.866943066468489e-05,
+        6.798004721357368e-05,
+        6.77876675566472e-05
+      ],
+      [
+        6.866943066468489e-05,
+        0.00013387538066844928,
+        0.00013248937978878764,
+        0.00013205270398559775
+      ],
+      [
+        6.798004721357368e-05,
+        0.00013248937978878764,
+        0.00026134608947045977,
+        0.00026038250669264056
+      ],
+      [
+        6.77876675566472e-05,
+        0.00013205270398559775,
+        0.00026038250669264056,
+        0.000517103876410452
+      ]
+    ],
+    "note": "Monte Carlo uncertainty is reported separately from finite-step approximation error.",
+    "independent_score_check": {
+      "estimate": 24.895745622712976,
+      "mc_se": 0.022933752380978414,
+      "n_mc": 5000000,
+      "seed": 397138129,
+      "batch_size": 25000,
+      "method": "baseline exact-score derivative",
+      "contribution_variance": 2629.784991360166,
+      "dgp": {
+        "horizon": 10,
+        "dimension": 5,
+        "gamma": 0.99,
+        "sigma_A": 1.0,
+        "initial_hidden_loading": 0.75,
+        "initial_observation_noise": 0.6,
+        "initial_hidden_plus_probability": 0.5,
+        "policy_intercept": 0.1,
+        "policy_state": 0.35,
+        "policy_previous_action": 0.15,
+        "initial_previous_action": 0.0,
+        "rho_X": 0.65,
+        "beta_A_to_X": 0.2,
+        "sigma_X": 1.0,
+        "hidden_drift": 0.85,
+        "hidden_intercept": 0.0,
+        "hidden_persistence": 1.0,
+        "hidden_x_effect": 0.8,
+        "loading_decay": 0.5,
+        "reward_intercept": 1.0,
+        "reward_state": 1.0,
+        "reward_action": 1.25,
+        "reward_hidden": 0.75,
+        "reward_action_hidden": 0.5,
+        "sigma_R": 1.0,
+        "reward_clip": 10.0
+      }
+    },
+    "forward_minus_score_check": -0.015539823477670467,
+    "difference_mc_se": 0.032296452973701074,
+    "cache_key": "42ac0dc6e6206579ea46"
+  },
+  {
+    "design": "benchmark",
+    "T": 10,
+    "p": 10,
+    "gamma": 0.99,
+    "estimate": 24.627943337716047,
+    "mc_se": 0.01923637905993568,
+    "step": 0.0125,
+    "n_mc": 5000000,
+    "seed": 1000999,
+    "batch_size": 25000,
+    "method": "paired positive forward difference",
+    "common_random_numbers": true,
+    "dgp": {
+      "horizon": 10,
+      "dimension": 10,
+      "gamma": 0.99,
+      "sigma_A": 1.0,
+      "initial_hidden_loading": 0.75,
+      "initial_observation_noise": 0.6,
+      "initial_hidden_plus_probability": 0.5,
+      "policy_intercept": 0.1,
+      "policy_state": 0.35,
+      "policy_previous_action": 0.15,
+      "initial_previous_action": 0.0,
+      "rho_X": 0.65,
+      "beta_A_to_X": 0.2,
+      "sigma_X": 1.0,
+      "hidden_drift": 0.85,
+      "hidden_intercept": 0.0,
+      "hidden_persistence": 1.0,
+      "hidden_x_effect": 0.8,
+      "loading_decay": 0.5,
+      "reward_intercept": 1.0,
+      "reward_state": 1.0,
+      "reward_action": 1.25,
+      "reward_hidden": 0.75,
+      "reward_action_hidden": 0.5,
+      "sigma_R": 1.0,
+      "reward_clip": 10.0
+    },
+    "step_grid": [
+      {
+        "step": 0.1,
+        "estimate": 24.76542674254006,
+        "mc_se": 0.007145028903691651,
+        "difference_to_smallest_step": 0.1374834048240139,
+        "difference_mc_se": 0.017986481068628227
+      },
+      {
+        "step": 0.05,
+        "estimate": 24.683185806960434,
+        "mc_se": 0.009834446796714857,
+        "difference_to_smallest_step": 0.05524246924438714,
+        "difference_mc_se": 0.016649399392885143
+      },
+      {
+        "step": 0.025,
+        "estimate": 24.646057792454357,
+        "mc_se": 0.013700080533654777,
+        "difference_to_smallest_step": 0.01811445473830986,
+        "difference_mc_se": 0.01358940866544115
+      },
+      {
+        "step": 0.0125,
+        "estimate": 24.627943337716047,
+        "mc_se": 0.01923637905993568,
+        "difference_to_smallest_step": 0.0,
+        "difference_mc_se": 0.0
+      }
+    ],
+    "covariance_of_means": [
+      [
+        5.105143803458913e-05,
+        4.9770753627228385e-05,
+        4.907462583744631e-05,
+        4.87881080699997e-05
+      ],
+      [
+        4.9770753627228385e-05,
+        9.671634379741512e-05,
+        9.534510426078377e-05,
+        9.477606149557141e-05
+      ],
+      [
+        4.907462583744631e-05,
+        9.534510426078377e-05,
+        0.00018769220662862655,
+        0.00018652922904489566
+      ],
+      [
+        4.87881080699997e-05,
+        9.477606149557141e-05,
+        0.00018652922904489566,
+        0.00037003827933753183
+      ]
+    ],
+    "note": "Monte Carlo uncertainty is reported separately from finite-step approximation error.",
+    "independent_score_check": {
+      "estimate": 24.628393897815254,
+      "mc_se": 0.019846184655681432,
+      "n_mc": 5000000,
+      "seed": 397138129,
+      "batch_size": 25000,
+      "method": "baseline exact-score derivative",
+      "contribution_variance": 1969.3552269370255,
+      "dgp": {
+        "horizon": 10,
+        "dimension": 10,
+        "gamma": 0.99,
+        "sigma_A": 1.0,
+        "initial_hidden_loading": 0.75,
+        "initial_observation_noise": 0.6,
+        "initial_hidden_plus_probability": 0.5,
+        "policy_intercept": 0.1,
+        "policy_state": 0.35,
+        "policy_previous_action": 0.15,
+        "initial_previous_action": 0.0,
+        "rho_X": 0.65,
+        "beta_A_to_X": 0.2,
+        "sigma_X": 1.0,
+        "hidden_drift": 0.85,
+        "hidden_intercept": 0.0,
+        "hidden_persistence": 1.0,
+        "hidden_x_effect": 0.8,
+        "loading_decay": 0.5,
+        "reward_intercept": 1.0,
+        "reward_state": 1.0,
+        "reward_action": 1.25,
+        "reward_hidden": 0.75,
+        "reward_action_hidden": 0.5,
+        "sigma_R": 1.0,
+        "reward_clip": 10.0
+      }
+    },
+    "forward_minus_score_check": -0.0004505600992068537,
+    "difference_mc_se": 0.027638909615340056,
+    "cache_key": "13d0488bf025c8dc7b3f"
+  },
+  {
+    "design": "benchmark",
+    "T": 15,
+    "p": 5,
+    "gamma": 0.99,
+    "estimate": 42.55390581946257,
+    "mc_se": 0.04604204732468263,
+    "step": 0.0125,
+    "n_mc": 5000000,
+    "seed": 1000999,
+    "batch_size": 25000,
+    "method": "paired positive forward difference",
+    "common_random_numbers": true,
+    "dgp": {
+      "horizon": 15,
+      "dimension": 5,
+      "gamma": 0.99,
+      "sigma_A": 1.0,
+      "initial_hidden_loading": 0.75,
+      "initial_observation_noise": 0.6,
+      "initial_hidden_plus_probability": 0.5,
+      "policy_intercept": 0.1,
+      "policy_state": 0.35,
+      "policy_previous_action": 0.15,
+      "initial_previous_action": 0.0,
+      "rho_X": 0.65,
+      "beta_A_to_X": 0.2,
+      "sigma_X": 1.0,
+      "hidden_drift": 0.85,
+      "hidden_intercept": 0.0,
+      "hidden_persistence": 1.0,
+      "hidden_x_effect": 0.8,
+      "loading_decay": 0.5,
+      "reward_intercept": 1.0,
+      "reward_state": 1.0,
+      "reward_action": 1.25,
+      "reward_hidden": 0.75,
+      "reward_action_hidden": 0.5,
+      "sigma_R": 1.0,
+      "reward_clip": 10.0
+    },
+    "step_grid": [
+      {
+        "step": 0.1,
+        "estimate": 42.74721597077091,
+        "mc_se": 0.016549034658322123,
+        "difference_to_smallest_step": 0.19331015130833862,
+        "difference_mc_se": 0.04306662236367956
+      },
+      {
+        "step": 0.05,
+        "estimate": 42.63789472402553,
+        "mc_se": 0.023189958555528193,
+        "difference_to_smallest_step": 0.0839889045629576,
+        "difference_mc_se": 0.03985674744601288
+      },
+      {
+        "step": 0.025,
+        "estimate": 42.56615001195229,
+        "mc_se": 0.03260712616409537,
+        "difference_to_smallest_step": 0.01224419248971742,
+        "difference_mc_se": 0.03250659627338567
+      },
+      {
+        "step": 0.0125,
+        "estimate": 42.55390581946257,
+        "mc_se": 0.04604204732468263,
+        "difference_to_smallest_step": 0.0,
+        "difference_mc_se": 0.0
+      }
+    ],
+    "covariance_of_means": [
+      [
+        0.0002738705481223469,
+        0.00027117990983851,
+        0.0002694296903890338,
+        0.0002695033540774388
+      ],
+      [
+        0.00027117990983851,
+        0.0005377741778071153,
+        0.0005342416135747445,
+        0.0005345419913400882
+      ],
+      [
+        0.0002694296903890338,
+        0.0005342416135747445,
+        0.0010632246766812327,
+        0.0010632079986243287
+      ],
+      [
+        0.0002695033540774388,
+        0.0005345419913400882,
+        0.0010632079986243287,
+        0.002119870121848315
+      ]
+    ],
+    "note": "Monte Carlo uncertainty is reported separately from finite-step approximation error.",
+    "independent_score_check": {
+      "estimate": 42.532620546667985,
+      "mc_se": 0.03990245432729567,
+      "n_mc": 5000000,
+      "seed": 397138129,
+      "batch_size": 25000,
+      "method": "baseline exact-score derivative",
+      "contribution_variance": 7961.0293067095845,
+      "dgp": {
+        "horizon": 15,
+        "dimension": 5,
+        "gamma": 0.99,
+        "sigma_A": 1.0,
+        "initial_hidden_loading": 0.75,
+        "initial_observation_noise": 0.6,
+        "initial_hidden_plus_probability": 0.5,
+        "policy_intercept": 0.1,
+        "policy_state": 0.35,
+        "policy_previous_action": 0.15,
+        "initial_previous_action": 0.0,
+        "rho_X": 0.65,
+        "beta_A_to_X": 0.2,
+        "sigma_X": 1.0,
+        "hidden_drift": 0.85,
+        "hidden_intercept": 0.0,
+        "hidden_persistence": 1.0,
+        "hidden_x_effect": 0.8,
+        "loading_decay": 0.5,
+        "reward_intercept": 1.0,
+        "reward_state": 1.0,
+        "reward_action": 1.25,
+        "reward_hidden": 0.75,
+        "reward_action_hidden": 0.5,
+        "sigma_R": 1.0,
+        "reward_clip": 10.0
+      }
+    },
+    "forward_minus_score_check": 0.021285272794585808,
+    "difference_mc_se": 0.06092680841132442,
+    "cache_key": "d6faaa286fc37fa93084"
+  },
+  {
+    "design": "benchmark",
+    "T": 20,
+    "p": 5,
+    "gamma": 0.99,
+    "estimate": 61.30219760767857,
+    "mc_se": 0.07084057712220294,
+    "step": 0.0125,
+    "n_mc": 5000000,
+    "seed": 1000999,
+    "batch_size": 25000,
+    "method": "paired positive forward difference",
+    "common_random_numbers": true,
+    "dgp": {
+      "horizon": 20,
+      "dimension": 5,
+      "gamma": 0.99,
+      "sigma_A": 1.0,
+      "initial_hidden_loading": 0.75,
+      "initial_observation_noise": 0.6,
+      "initial_hidden_plus_probability": 0.5,
+      "policy_intercept": 0.1,
+      "policy_state": 0.35,
+      "policy_previous_action": 0.15,
+      "initial_previous_action": 0.0,
+      "rho_X": 0.65,
+      "beta_A_to_X": 0.2,
+      "sigma_X": 1.0,
+      "hidden_drift": 0.85,
+      "hidden_intercept": 0.0,
+      "hidden_persistence": 1.0,
+      "hidden_x_effect": 0.8,
+      "loading_decay": 0.5,
+      "reward_intercept": 1.0,
+      "reward_state": 1.0,
+      "reward_action": 1.25,
+      "reward_hidden": 0.75,
+      "reward_action_hidden": 0.5,
+      "sigma_R": 1.0,
+      "reward_clip": 10.0
+    },
+    "step_grid": [
+      {
+        "step": 0.1,
+        "estimate": 61.59515430163487,
+        "mc_se": 0.02525168366764329,
+        "difference_to_smallest_step": 0.29295669395629886,
+        "difference_mc_se": 0.0663019981174717
+      },
+      {
+        "step": 0.05,
+        "estimate": 61.42299965959265,
+        "mc_se": 0.0355186589611341,
+        "difference_to_smallest_step": 0.120802051914076,
+        "difference_mc_se": 0.061336359134064086
+      },
+      {
+        "step": 0.025,
+        "estimate": 61.30753962778944,
+        "mc_se": 0.050081653764078166,
+        "difference_to_smallest_step": 0.0053420201108664855,
+        "difference_mc_se": 0.05000473660204385
+      },
+      {
+        "step": 0.0125,
+        "estimate": 61.30219760767857,
+        "mc_se": 0.07084057712220294,
+        "difference_to_smallest_step": 0.0,
+        "difference_mc_se": 0.0
+      }
+    ],
+    "covariance_of_means": [
+      [
+        0.0006376475280507228,
+        0.0006318092588088708,
+        0.0006287898649129678,
+        0.0006300399703441423
+      ],
+      [
+        0.0006318092588088708,
+        0.0012615751343973516,
+        0.001255792819766928,
+        0.0012589067747906238
+      ],
+      [
+        0.0006287898649129678,
+        0.001255792819766928,
+        0.0025081720437450045,
+        0.0025130428640560013
+      ],
+      [
+        0.0006300399703441423,
+        0.0012589067747906238,
+        0.0025130428640560013,
+        0.005018387367006783
+      ]
+    ],
+    "note": "Monte Carlo uncertainty is reported separately from finite-step approximation error.",
+    "independent_score_check": {
+      "estimate": 61.26768805764749,
+      "mc_se": 0.05810194262966273,
+      "n_mc": 5000000,
+      "seed": 397138129,
+      "batch_size": 25000,
+      "method": "baseline exact-score derivative",
+      "contribution_variance": 16879.178686703097,
+      "dgp": {
+        "horizon": 20,
+        "dimension": 5,
+        "gamma": 0.99,
+        "sigma_A": 1.0,
+        "initial_hidden_loading": 0.75,
+        "initial_observation_noise": 0.6,
+        "initial_hidden_plus_probability": 0.5,
+        "policy_intercept": 0.1,
+        "policy_state": 0.35,
+        "policy_previous_action": 0.15,
+        "initial_previous_action": 0.0,
+        "rho_X": 0.65,
+        "beta_A_to_X": 0.2,
+        "sigma_X": 1.0,
+        "hidden_drift": 0.85,
+        "hidden_intercept": 0.0,
+        "hidden_persistence": 1.0,
+        "hidden_x_effect": 0.8,
+        "loading_decay": 0.5,
+        "reward_intercept": 1.0,
+        "reward_state": 1.0,
+        "reward_action": 1.25,
+        "reward_hidden": 0.75,
+        "reward_action_hidden": 0.5,
+        "sigma_R": 1.0,
+        "reward_clip": 10.0
+      }
+    },
+    "forward_minus_score_check": 0.034509550031081915,
+    "difference_mc_se": 0.09161999292920407,
+    "cache_key": "18ac5a1fb1c9bdf01747"
+  },
+  {
+    "design": "benchmark",
+    "T": 30,
+    "p": 5,
+    "gamma": 0.99,
+    "estimate": 98.9915455161766,
+    "mc_se": 0.11691052764966958,
+    "step": 0.0125,
+    "n_mc": 5000000,
+    "seed": 1000999,
+    "batch_size": 25000,
+    "method": "paired positive forward difference",
+    "common_random_numbers": true,
+    "dgp": {
+      "horizon": 30,
+      "dimension": 5,
+      "gamma": 0.99,
+      "sigma_A": 1.0,
+      "initial_hidden_loading": 0.75,
+      "initial_observation_noise": 0.6,
+      "initial_hidden_plus_probability": 0.5,
+      "policy_intercept": 0.1,
+      "policy_state": 0.35,
+      "policy_previous_action": 0.15,
+      "initial_previous_action": 0.0,
+      "rho_X": 0.65,
+      "beta_A_to_X": 0.2,
+      "sigma_X": 1.0,
+      "hidden_drift": 0.85,
+      "hidden_intercept": 0.0,
+      "hidden_persistence": 1.0,
+      "hidden_x_effect": 0.8,
+      "loading_decay": 0.5,
+      "reward_intercept": 1.0,
+      "reward_state": 1.0,
+      "reward_action": 1.25,
+      "reward_hidden": 0.75,
+      "reward_action_hidden": 0.5,
+      "sigma_R": 1.0,
+      "reward_clip": 10.0
+    },
+    "step_grid": [
+      {
+        "step": 0.1,
+        "estimate": 99.58099800401806,
+        "mc_se": 0.04146640805225078,
+        "difference_to_smallest_step": 0.5894524878414558,
+        "difference_mc_se": 0.10952944819555586
+      },
+      {
+        "step": 0.05,
+        "estimate": 99.24328120503651,
+        "mc_se": 0.05855071030156742,
+        "difference_to_smallest_step": 0.2517356888599096,
+        "difference_mc_se": 0.10135765467909025
+      },
+      {
+        "step": 0.025,
+        "estimate": 99.0006002328086,
+        "mc_se": 0.082607912166308,
+        "difference_to_smallest_step": 0.009054716631993642,
+        "difference_mc_se": 0.08263490923808234
+      },
+      {
+        "step": 0.0125,
+        "estimate": 98.9915455161766,
+        "mc_se": 0.11691052764966958,
+        "difference_to_smallest_step": 0.0,
+        "difference_mc_se": 0.0
+      }
+    ],
+    "covariance_of_means": [
+      [
+        0.0017194629967557688,
+        0.0017050310717177824,
+        0.0016933847991388,
+        0.0016954172250284842
+      ],
+      [
+        0.0017050310717177824,
+        0.003428185676818073,
+        0.0034061953545912096,
+        0.0034114414950482627
+      ],
+      [
+        0.0016933847991388,
+        0.0034061953545912096,
+        0.0068240671524764564,
+        0.006831805201507253
+      ],
+      [
+        0.0016954172250284842,
+        0.0034114414950482627,
+        0.006831805201507253,
+        0.013668071475324157
+      ]
+    ],
+    "note": "Monte Carlo uncertainty is reported separately from finite-step approximation error.",
+    "independent_score_check": {
+      "estimate": 99.02926483536528,
+      "mc_se": 0.09561150868453608,
+      "n_mc": 5000000,
+      "seed": 397138129,
+      "batch_size": 25000,
+      "method": "baseline exact-score derivative",
+      "contribution_variance": 45707.802964665585,
+      "dgp": {
+        "horizon": 30,
+        "dimension": 5,
+        "gamma": 0.99,
+        "sigma_A": 1.0,
+        "initial_hidden_loading": 0.75,
+        "initial_observation_noise": 0.6,
+        "initial_hidden_plus_probability": 0.5,
+        "policy_intercept": 0.1,
+        "policy_state": 0.35,
+        "policy_previous_action": 0.15,
+        "initial_previous_action": 0.0,
+        "rho_X": 0.65,
+        "beta_A_to_X": 0.2,
+        "sigma_X": 1.0,
+        "hidden_drift": 0.85,
+        "hidden_intercept": 0.0,
+        "hidden_persistence": 1.0,
+        "hidden_x_effect": 0.8,
+        "loading_decay": 0.5,
+        "reward_intercept": 1.0,
+        "reward_state": 1.0,
+        "reward_action": 1.25,
+        "reward_hidden": 0.75,
+        "reward_action_hidden": 0.5,
+        "sigma_R": 1.0,
+        "reward_clip": 10.0
+      }
+    },
+    "forward_minus_score_check": -0.037719319188681766,
+    "difference_mc_se": 0.15102858030272706,
+    "cache_key": "853e98f4121dfbbfbd9f"
+  },
+  {
+    "design": "benchmark",
+    "T": 2,
+    "p": 5,
+    "gamma": 1.0,
+    "estimate": 2.9738639728882488,
+    "mc_se": 0.0004380801710496901,
+    "step": 0.0125,
+    "n_mc": 5000000,
+    "seed": 1000999,
+    "batch_size": 25000,
+    "method": "paired positive forward difference",
+    "common_random_numbers": true,
+    "dgp": {
+      "horizon": 2,
+      "dimension": 5,
+      "gamma": 1.0,
+      "sigma_A": 1.0,
+      "initial_hidden_loading": 0.75,
+      "initial_observation_noise": 0.6,
+      "initial_hidden_plus_probability": 0.5,
+      "policy_intercept": 0.1,
+      "policy_state": 0.35,
+      "policy_previous_action": 0.15,
+      "initial_previous_action": 0.0,
+      "rho_X": 0.65,
+      "beta_A_to_X": 0.2,
+      "sigma_X": 1.0,
+      "hidden_drift": 0.85,
+      "hidden_intercept": 0.0,
+      "hidden_persistence": 1.0,
+      "hidden_x_effect": 0.8,
+      "loading_decay": 0.5,
+      "reward_intercept": 1.0,
+      "reward_state": 1.0,
+      "reward_action": 1.25,
+      "reward_hidden": 0.75,
+      "reward_action_hidden": 0.5,
+      "sigma_R": 1.0,
+      "reward_clip": 10.0
+    },
+    "step_grid": [
+      {
+        "step": 0.1,
+        "estimate": 2.973712647313659,
+        "mc_se": 0.0004380561827144443,
+        "difference_to_smallest_step": -0.0001513255745897446,
+        "difference_mc_se": 6.2591046764524515e-06
+      },
+      {
+        "step": 0.05,
+        "estimate": 2.973805153916885,
+        "mc_se": 0.00043807108577015113,
+        "difference_to_smallest_step": -5.881897136372771e-05,
+        "difference_mc_se": 3.677108534919172e-06
+      },
+      {
+        "step": 0.025,
+        "estimate": 2.9738452832070816,
+        "mc_se": 0.0004380773877343935,
+        "difference_to_smallest_step": -1.8689681167138872e-05,
+        "difference_mc_se": 1.7584862449402382e-06
+      },
+      {
+        "step": 0.0125,
+        "estimate": 2.9738639728882488,
+        "mc_se": 0.0004380801710496901,
+        "difference_to_smallest_step": 0.0,
+        "difference_mc_se": 0.0
+      }
+    ],
+    "covariance_of_means": [
+      [
+        1.9189321921435062e-07,
+        1.918927932511088e-07,
+        1.9188785586298425e-07,
+        1.918841395449628e-07
+      ],
+      [
+        1.918927932511088e-07,
+        1.919062761878391e-07,
+        1.9190608236572286e-07,
+        1.9190349566379366e-07
+      ],
+      [
+        1.9188785586298425e-07,
+        1.9190608236572286e-07,
+        1.9191179764419014e-07,
+        1.9191147081862112e-07
+      ],
+      [
+        1.918841395449628e-07,
+        1.9190349566379366e-07,
+        1.9191147081862112e-07,
+        1.9191423626692577e-07
+      ]
+    ],
+    "note": "Monte Carlo uncertainty is reported separately from finite-step approximation error.",
+    "independent_score_check": {
+      "estimate": 2.979393864498342,
+      "mc_se": 0.0026741596143115454,
+      "n_mc": 5000000,
+      "seed": 397138129,
+      "batch_size": 25000,
+      "method": "baseline exact-score derivative",
+      "contribution_variance": 35.75564821407436,
+      "dgp": {
+        "horizon": 2,
+        "dimension": 5,
+        "gamma": 1.0,
+        "sigma_A": 1.0,
+        "initial_hidden_loading": 0.75,
+        "initial_observation_noise": 0.6,
+        "initial_hidden_plus_probability": 0.5,
+        "policy_intercept": 0.1,
+        "policy_state": 0.35,
+        "policy_previous_action": 0.15,
+        "initial_previous_action": 0.0,
+        "rho_X": 0.65,
+        "beta_A_to_X": 0.2,
+        "sigma_X": 1.0,
+        "hidden_drift": 0.85,
+        "hidden_intercept": 0.0,
+        "hidden_persistence": 1.0,
+        "hidden_x_effect": 0.8,
+        "loading_decay": 0.5,
+        "reward_intercept": 1.0,
+        "reward_state": 1.0,
+        "reward_action": 1.25,
+        "reward_hidden": 0.75,
+        "reward_action_hidden": 0.5,
+        "sigma_R": 1.0,
+        "reward_clip": 10.0
+      }
+    },
+    "forward_minus_score_check": -0.005529891610093429,
+    "difference_mc_se": 0.0027098051367361823,
+    "cache_key": "2ae64fffec78649edd36"
+  },
+  {
+    "design": "benchmark",
+    "T": 3,
+    "p": 5,
+    "gamma": 1.0,
+    "estimate": 5.036336411319017,
+    "mc_se": 0.0014559999150660764,
+    "step": 0.0125,
+    "n_mc": 5000000,
+    "seed": 1000999,
+    "batch_size": 25000,
+    "method": "paired positive forward difference",
+    "common_random_numbers": true,
+    "dgp": {
+      "horizon": 3,
+      "dimension": 5,
+      "gamma": 1.0,
+      "sigma_A": 1.0,
+      "initial_hidden_loading": 0.75,
+      "initial_observation_noise": 0.6,
+      "initial_hidden_plus_probability": 0.5,
+      "policy_intercept": 0.1,
+      "policy_state": 0.35,
+      "policy_previous_action": 0.15,
+      "initial_previous_action": 0.0,
+      "rho_X": 0.65,
+      "beta_A_to_X": 0.2,
+      "sigma_X": 1.0,
+      "hidden_drift": 0.85,
+      "hidden_intercept": 0.0,
+      "hidden_persistence": 1.0,
+      "hidden_x_effect": 0.8,
+      "loading_decay": 0.5,
+      "reward_intercept": 1.0,
+      "reward_state": 1.0,
+      "reward_action": 1.25,
+      "reward_hidden": 0.75,
+      "reward_action_hidden": 0.5,
+      "sigma_R": 1.0,
+      "reward_clip": 10.0
+    },
+    "step_grid": [
+      {
+        "step": 0.1,
+        "estimate": 5.037969520931481,
+        "mc_se": 0.000797136955303775,
+        "difference_to_smallest_step": 0.0016331096124639899,
+        "difference_mc_se": 0.0012209627310317103
+      },
+      {
+        "step": 0.05,
+        "estimate": 5.0367334493042915,
+        "mc_se": 0.0009187622052457744,
+        "difference_to_smallest_step": 0.000397037985274018,
+        "difference_mc_se": 0.0011285471036899624
+      },
+      {
+        "step": 0.025,
+        "estimate": 5.035639188199433,
+        "mc_se": 0.0011188041535717384,
+        "difference_to_smallest_step": -0.0006972231195847556,
+        "difference_mc_se": 0.0009118177674278069
+      },
+      {
+        "step": 0.0125,
+        "estimate": 5.036336411319017,
+        "mc_se": 0.0014559999150660764,
+        "difference_to_smallest_step": 0.0,
+        "difference_mc_se": 0.0
+      }
+    ],
+    "covariance_of_means": [
+      [
+        6.354273255109726e-07,
+        6.317413227711747e-07,
+        6.274401728461088e-07,
+        6.323065438074909e-07
+      ],
+      [
+        6.317413227711747e-07,
+        8.441239897880785e-07,
+        8.358426438986617e-07,
+        8.452205886067487e-07
+      ],
+      [
+        6.274401728461088e-07,
+        8.358426438986617e-07,
+        1.251722734049374e-06,
+        1.2701234228623826e-06
+      ],
+      [
+        6.323065438074909e-07,
+        8.452205886067487e-07,
+        1.2701234228623826e-06,
+        2.1199357526724217e-06
+      ]
+    ],
+    "note": "Monte Carlo uncertainty is reported separately from finite-step approximation error.",
+    "independent_score_check": {
+      "estimate": 5.040935243273046,
+      "mc_se": 0.004435843899792139,
+      "n_mc": 5000000,
+      "seed": 397138129,
+      "batch_size": 25000,
+      "method": "baseline exact-score derivative",
+      "contribution_variance": 98.38355551661567,
+      "dgp": {
+        "horizon": 3,
+        "dimension": 5,
+        "gamma": 1.0,
+        "sigma_A": 1.0,
+        "initial_hidden_loading": 0.75,
+        "initial_observation_noise": 0.6,
+        "initial_hidden_plus_probability": 0.5,
+        "policy_intercept": 0.1,
+        "policy_state": 0.35,
+        "policy_previous_action": 0.15,
+        "initial_previous_action": 0.0,
+        "rho_X": 0.65,
+        "beta_A_to_X": 0.2,
+        "sigma_X": 1.0,
+        "hidden_drift": 0.85,
+        "hidden_intercept": 0.0,
+        "hidden_persistence": 1.0,
+        "hidden_x_effect": 0.8,
+        "loading_decay": 0.5,
+        "reward_intercept": 1.0,
+        "reward_state": 1.0,
+        "reward_action": 1.25,
+        "reward_hidden": 0.75,
+        "reward_action_hidden": 0.5,
+        "sigma_R": 1.0,
+        "reward_clip": 10.0
+      }
+    },
+    "forward_minus_score_check": -0.004598831954028881,
+    "difference_mc_se": 0.004668687915891954,
+    "cache_key": "04cf409803171754d57f"
+  },
+  {
+    "design": "benchmark",
+    "T": 5,
+    "p": 5,
+    "gamma": 1.0,
+    "estimate": 10.008158654617949,
+    "mc_se": 0.005451338815531657,
+    "step": 0.0125,
+    "n_mc": 5000000,
+    "seed": 1000999,
+    "batch_size": 25000,
+    "method": "paired positive forward difference",
+    "common_random_numbers": true,
+    "dgp": {
+      "horizon": 5,
+      "dimension": 5,
+      "gamma": 1.0,
+      "sigma_A": 1.0,
+      "initial_hidden_loading": 0.75,
+      "initial_observation_noise": 0.6,
+      "initial_hidden_plus_probability": 0.5,
+      "policy_intercept": 0.1,
+      "policy_state": 0.35,
+      "policy_previous_action": 0.15,
+      "initial_previous_action": 0.0,
+      "rho_X": 0.65,
+      "beta_A_to_X": 0.2,
+      "sigma_X": 1.0,
+      "hidden_drift": 0.85,
+      "hidden_intercept": 0.0,
+      "hidden_persistence": 1.0,
+      "hidden_x_effect": 0.8,
+      "loading_decay": 0.5,
+      "reward_intercept": 1.0,
+      "reward_state": 1.0,
+      "reward_action": 1.25,
+      "reward_hidden": 0.75,
+      "reward_action_hidden": 0.5,
+      "sigma_R": 1.0,
+      "reward_clip": 10.0
+    },
+    "step_grid": [
+      {
+        "step": 0.1,
+        "estimate": 10.027088722968202,
+        "mc_se": 0.002192098252187873,
+        "difference_to_smallest_step": 0.018930068350252682,
+        "difference_mc_se": 0.005011561768784696
+      },
+      {
+        "step": 0.05,
+        "estimate": 10.017349262447537,
+        "mc_se": 0.0028879030260844057,
+        "difference_to_smallest_step": 0.009190607829587805,
+        "difference_mc_se": 0.004636487880769598
+      },
+      {
+        "step": 0.025,
+        "estimate": 10.008692865035144,
+        "mc_se": 0.003906874509324349,
+        "difference_to_smallest_step": 0.0005342104171948137,
+        "difference_mc_se": 0.00375887783632219
+      },
+      {
+        "step": 0.0125,
+        "estimate": 10.008158654617949,
+        "mc_se": 0.005451338815531657,
+        "difference_to_smallest_step": 0.0,
+        "difference_mc_se": 0.0
+      }
+    ],
+    "covariance_of_means": [
+      [
+        4.805294747245128e-06,
+        4.73112363295451e-06,
+        4.6575443843861055e-06,
+        4.703319133311411e-06
+      ],
+      [
+        4.73112363295451e-06,
+        8.339983888067468e-06,
+        8.194100984487458e-06,
+        8.280029450633096e-06
+      ],
+      [
+        4.6575443843861055e-06,
+        8.194100984487458e-06,
+        1.526366843160837e-05,
+        1.542580036246813e-05
+      ],
+      [
+        4.703319133311411e-06,
+        8.280029450633096e-06,
+        1.542580036246813e-05,
+        2.9717094881722085e-05
+      ]
+    ],
+    "note": "Monte Carlo uncertainty is reported separately from finite-step approximation error.",
+    "independent_score_check": {
+      "estimate": 10.009676322268195,
+      "mc_se": 0.008920588129485417,
+      "n_mc": 5000000,
+      "seed": 397138129,
+      "batch_size": 25000,
+      "method": "baseline exact-score derivative",
+      "contribution_variance": 397.8844628795807,
+      "dgp": {
+        "horizon": 5,
+        "dimension": 5,
+        "gamma": 1.0,
+        "sigma_A": 1.0,
+        "initial_hidden_loading": 0.75,
+        "initial_observation_noise": 0.6,
+        "initial_hidden_plus_probability": 0.5,
+        "policy_intercept": 0.1,
+        "policy_state": 0.35,
+        "policy_previous_action": 0.15,
+        "initial_previous_action": 0.0,
+        "rho_X": 0.65,
+        "beta_A_to_X": 0.2,
+        "sigma_X": 1.0,
+        "hidden_drift": 0.85,
+        "hidden_intercept": 0.0,
+        "hidden_persistence": 1.0,
+        "hidden_x_effect": 0.8,
+        "loading_decay": 0.5,
+        "reward_intercept": 1.0,
+        "reward_state": 1.0,
+        "reward_action": 1.25,
+        "reward_hidden": 0.75,
+        "reward_action_hidden": 0.5,
+        "sigma_R": 1.0,
+        "reward_clip": 10.0
+      }
+    },
+    "forward_minus_score_check": -0.0015176676502459685,
+    "difference_mc_se": 0.010454376473881082,
+    "cache_key": "017356e5fef5b238a07d"
+  },
+  {
+    "design": "benchmark",
+    "T": 10,
+    "p": 5,
+    "gamma": 1.0,
+    "estimate": 26.2296022069965,
+    "mc_se": 0.024318982011851342,
+    "step": 0.0125,
+    "n_mc": 5000000,
+    "seed": 1000999,
+    "batch_size": 25000,
+    "method": "paired positive forward difference",
+    "common_random_numbers": true,
+    "dgp": {
+      "horizon": 10,
+      "dimension": 5,
+      "gamma": 1.0,
+      "sigma_A": 1.0,
+      "initial_hidden_loading": 0.75,
+      "initial_observation_noise": 0.6,
+      "initial_hidden_plus_probability": 0.5,
+      "policy_intercept": 0.1,
+      "policy_state": 0.35,
+      "policy_previous_action": 0.15,
+      "initial_previous_action": 0.0,
+      "rho_X": 0.65,
+      "beta_A_to_X": 0.2,
+      "sigma_X": 1.0,
+      "hidden_drift": 0.85,
+      "hidden_intercept": 0.0,
+      "hidden_persistence": 1.0,
+      "hidden_x_effect": 0.8,
+      "loading_decay": 0.5,
+      "reward_intercept": 1.0,
+      "reward_state": 1.0,
+      "reward_action": 1.25,
+      "reward_hidden": 0.75,
+      "reward_action_hidden": 0.5,
+      "sigma_R": 1.0,
+      "reward_clip": 10.0
+    },
+    "step_grid": [
+      {
+        "step": 0.1,
+        "estimate": 26.34068064126162,
+        "mc_se": 0.008913033897320935,
+        "difference_to_smallest_step": 0.11107843426512076,
+        "difference_mc_se": 0.02271770534511299
+      },
+      {
+        "step": 0.05,
+        "estimate": 26.28236006665458,
+        "mc_se": 0.012368242013932359,
+        "difference_to_smallest_step": 0.05275785965807955,
+        "difference_mc_se": 0.021037659052550017
+      },
+      {
+        "step": 0.025,
+        "estimate": 26.24908974818495,
+        "mc_se": 0.017286463244990027,
+        "difference_to_smallest_step": 0.019487541188450308,
+        "difference_mc_se": 0.017169788063676306
+      },
+      {
+        "step": 0.0125,
+        "estimate": 26.2296022069965,
+        "mc_se": 0.024318982011851342,
+        "difference_to_smallest_step": 0.0,
+        "difference_mc_se": 0.0
+      }
+    ],
+    "covariance_of_means": [
+      [
+        7.944217325479201e-05,
+        7.83833405868018e-05,
+        7.760227659740238e-05,
+        7.73804616000829e-05
+      ],
+      [
+        7.83833405868018e-05,
+        0.00015297341051520154,
+        0.0001514035275790125,
+        0.00015090159909830558
+      ],
+      [
+        7.760227659740238e-05,
+        0.0001514035275790125,
+        0.0002988218115203911,
+        0.00029771653773078954
+      ],
+      [
+        7.73804616000829e-05,
+        0.00015090159909830558,
+        0.00029771653773078954,
+        0.0005914128860927492
+      ]
+    ],
+    "note": "Monte Carlo uncertainty is reported separately from finite-step approximation error.",
+    "independent_score_check": {
+      "estimate": 26.245810451406637,
+      "mc_se": 0.024318575953567328,
+      "n_mc": 5000000,
+      "seed": 397138129,
+      "batch_size": 25000,
+      "method": "baseline exact-score derivative",
+      "contribution_variance": 2956.965682047115,
+      "dgp": {
+        "horizon": 10,
+        "dimension": 5,
+        "gamma": 1.0,
+        "sigma_A": 1.0,
+        "initial_hidden_loading": 0.75,
+        "initial_observation_noise": 0.6,
+        "initial_hidden_plus_probability": 0.5,
+        "policy_intercept": 0.1,
+        "policy_state": 0.35,
+        "policy_previous_action": 0.15,
+        "initial_previous_action": 0.0,
+        "rho_X": 0.65,
+        "beta_A_to_X": 0.2,
+        "sigma_X": 1.0,
+        "hidden_drift": 0.85,
+        "hidden_intercept": 0.0,
+        "hidden_persistence": 1.0,
+        "hidden_x_effect": 0.8,
+        "loading_decay": 0.5,
+        "reward_intercept": 1.0,
+        "reward_state": 1.0,
+        "reward_action": 1.25,
+        "reward_hidden": 0.75,
+        "reward_action_hidden": 0.5,
+        "sigma_R": 1.0,
+        "reward_clip": 10.0
+      }
+    },
+    "forward_minus_score_check": -0.01620824441013724,
+    "difference_mc_se": 0.034391947058899884,
+    "cache_key": "e2839863a7c56f2d67a4"
+  },
+  {
+    "design": "benchmark",
+    "T": 15,
+    "p": 5,
+    "gamma": 1.0,
+    "estimate": 46.17827998571378,
+    "mc_se": 0.05085525410306569,
+    "step": 0.0125,
+    "n_mc": 5000000,
+    "seed": 1000999,
+    "batch_size": 25000,
+    "method": "paired positive forward difference",
+    "common_random_numbers": true,
+    "dgp": {
+      "horizon": 15,
+      "dimension": 5,
+      "gamma": 1.0,
+      "sigma_A": 1.0,
+      "initial_hidden_loading": 0.75,
+      "initial_observation_noise": 0.6,
+      "initial_hidden_plus_probability": 0.5,
+      "policy_intercept": 0.1,
+      "policy_state": 0.35,
+      "policy_previous_action": 0.15,
+      "initial_previous_action": 0.0,
+      "rho_X": 0.65,
+      "beta_A_to_X": 0.2,
+      "sigma_X": 1.0,
+      "hidden_drift": 0.85,
+      "hidden_intercept": 0.0,
+      "hidden_persistence": 1.0,
+      "hidden_x_effect": 0.8,
+      "loading_decay": 0.5,
+      "reward_intercept": 1.0,
+      "reward_state": 1.0,
+      "reward_action": 1.25,
+      "reward_hidden": 0.75,
+      "reward_action_hidden": 0.5,
+      "sigma_R": 1.0,
+      "reward_clip": 10.0
+    },
+    "step_grid": [
+      {
+        "step": 0.1,
+        "estimate": 46.39004159914278,
+        "mc_se": 0.018263653220952688,
+        "difference_to_smallest_step": 0.21176161342900457,
+        "difference_mc_se": 0.047572833934510825
+      },
+      {
+        "step": 0.05,
+        "estimate": 46.26993292621604,
+        "mc_se": 0.025603920464105392,
+        "difference_to_smallest_step": 0.09165294050226436,
+        "difference_mc_se": 0.04402659995581456
+      },
+      {
+        "step": 0.025,
+        "estimate": 46.19085191347836,
+        "mc_se": 0.03601024243807377,
+        "difference_to_smallest_step": 0.012571927764582824,
+        "difference_mc_se": 0.03590641011776411
+      },
+      {
+        "step": 0.0125,
+        "estimate": 46.17827998571378,
+        "mc_se": 0.05085525410306569,
+        "difference_to_smallest_step": 0.0,
+        "difference_mc_se": 0.0
+      }
+    ],
+    "covariance_of_means": [
+      [
+        0.00033356102897521547,
+        0.00033031389588382556,
+        0.0003282030628345718,
+        0.00032832168515102523
+      ],
+      [
+        0.00033031389588382556,
+        0.0006555607431322348,
+        0.0006513051030442317,
+        0.000651738054675142
+      ],
+      [
+        0.0003282030628345718,
+        0.0006513051030442317,
+        0.0012967375604488493,
+        0.001296862071395578
+      ],
+      [
+        0.00032832168515102523,
+        0.000651738054675142,
+        0.001296862071395578,
+        0.0025862568698873795
+      ]
+    ],
+    "note": "Monte Carlo uncertainty is reported separately from finite-step approximation error.",
+    "independent_score_check": {
+      "estimate": 46.15280631518979,
+      "mc_se": 0.04367943628786617,
+      "n_mc": 5000000,
+      "seed": 397138129,
+      "batch_size": 25000,
+      "method": "baseline exact-score derivative",
+      "contribution_variance": 9539.4657721288,
+      "dgp": {
+        "horizon": 15,
+        "dimension": 5,
+        "gamma": 1.0,
+        "sigma_A": 1.0,
+        "initial_hidden_loading": 0.75,
+        "initial_observation_noise": 0.6,
+        "initial_hidden_plus_probability": 0.5,
+        "policy_intercept": 0.1,
+        "policy_state": 0.35,
+        "policy_previous_action": 0.15,
+        "initial_previous_action": 0.0,
+        "rho_X": 0.65,
+        "beta_A_to_X": 0.2,
+        "sigma_X": 1.0,
+        "hidden_drift": 0.85,
+        "hidden_intercept": 0.0,
+        "hidden_persistence": 1.0,
+        "hidden_x_effect": 0.8,
+        "loading_decay": 0.5,
+        "reward_intercept": 1.0,
+        "reward_state": 1.0,
+        "reward_action": 1.25,
+        "reward_hidden": 0.75,
+        "reward_action_hidden": 0.5,
+        "sigma_R": 1.0,
+        "reward_clip": 10.0
+      }
+    },
+    "forward_minus_score_check": 0.025473670523986414,
+    "difference_mc_se": 0.06703842200047029,
+    "cache_key": "8998e674566b15166cee"
+  },
+  {
+    "design": "benchmark",
+    "T": 20,
+    "p": 5,
+    "gamma": 1.0,
+    "estimate": 68.42496331934295,
+    "mc_se": 0.08071192635517066,
+    "step": 0.0125,
+    "n_mc": 5000000,
+    "seed": 1000999,
+    "batch_size": 25000,
+    "method": "paired positive forward difference",
+    "common_random_numbers": true,
+    "dgp": {
+      "horizon": 20,
+      "dimension": 5,
+      "gamma": 1.0,
+      "sigma_A": 1.0,
+      "initial_hidden_loading": 0.75,
+      "initial_observation_noise": 0.6,
+      "initial_hidden_plus_probability": 0.5,
+      "policy_intercept": 0.1,
+      "policy_state": 0.35,
+      "policy_previous_action": 0.15,
+      "initial_previous_action": 0.0,
+      "rho_X": 0.65,
+      "beta_A_to_X": 0.2,
+      "sigma_X": 1.0,
+      "hidden_drift": 0.85,
+      "hidden_intercept": 0.0,
+      "hidden_persistence": 1.0,
+      "hidden_x_effect": 0.8,
+      "loading_decay": 0.5,
+      "reward_intercept": 1.0,
+      "reward_state": 1.0,
+      "reward_action": 1.25,
+      "reward_hidden": 0.75,
+      "reward_action_hidden": 0.5,
+      "sigma_R": 1.0,
+      "reward_clip": 10.0
+    },
+    "step_grid": [
+      {
+        "step": 0.1,
+        "estimate": 68.75475231485753,
+        "mc_se": 0.028747677925153963,
+        "difference_to_smallest_step": 0.3297889955145763,
+        "difference_mc_se": 0.07554686883798942
+      },
+      {
+        "step": 0.05,
+        "estimate": 68.5601529050266,
+        "mc_se": 0.040453185366420424,
+        "difference_to_smallest_step": 0.1351895856836478,
+        "difference_mc_se": 0.06988857165943442
+      },
+      {
+        "step": 0.025,
+        "estimate": 68.42916458255537,
+        "mc_se": 0.05705176721728559,
+        "difference_to_smallest_step": 0.004201263212422646,
+        "difference_mc_se": 0.05697513258036345
+      },
+      {
+        "step": 0.0125,
+        "estimate": 68.42496331934295,
+        "mc_se": 0.08071192635517066,
+        "difference_to_smallest_step": 0.0,
+        "difference_mc_se": 0.0
+      }
+    ],
+    "covariance_of_means": [
+      [
+        0.0008264289860883844,
+        0.0008189480878443771,
+        0.0008150575249672681,
+        0.0008167573254132492
+      ],
+      [
+        0.0008189480878443771,
+        0.0016364602062899716,
+        0.0016290305803041605,
+        0.0016332314068282813
+      ],
+      [
+        0.0008150575249672681,
+        0.0016290305803041605,
+        0.0032549041426153426,
+        0.0032615767330139204
+      ],
+      [
+        0.0008167573254132492,
+        0.0016332314068282813,
+        0.0032615767330139204,
+        0.0065144150559624915
+      ]
+    ],
+    "note": "Monte Carlo uncertainty is reported separately from finite-step approximation error.",
+    "independent_score_check": {
+      "estimate": 68.38353935614066,
+      "mc_se": 0.06562719367530728,
+      "n_mc": 5000000,
+      "seed": 397138129,
+      "batch_size": 25000,
+      "method": "baseline exact-score derivative",
+      "contribution_variance": 21534.642748481463,
+      "dgp": {
+        "horizon": 20,
+        "dimension": 5,
+        "gamma": 1.0,
+        "sigma_A": 1.0,
+        "initial_hidden_loading": 0.75,
+        "initial_observation_noise": 0.6,
+        "initial_hidden_plus_probability": 0.5,
+        "policy_intercept": 0.1,
+        "policy_state": 0.35,
+        "policy_previous_action": 0.15,
+        "initial_previous_action": 0.0,
+        "rho_X": 0.65,
+        "beta_A_to_X": 0.2,
+        "sigma_X": 1.0,
+        "hidden_drift": 0.85,
+        "hidden_intercept": 0.0,
+        "hidden_persistence": 1.0,
+        "hidden_x_effect": 0.8,
+        "loading_decay": 0.5,
+        "reward_intercept": 1.0,
+        "reward_state": 1.0,
+        "reward_action": 1.25,
+        "reward_hidden": 0.75,
+        "reward_action_hidden": 0.5,
+        "sigma_R": 1.0,
+        "reward_clip": 10.0
+      }
+    },
+    "forward_minus_score_check": 0.04142396320229125,
+    "difference_mc_se": 0.1040256872395409,
+    "cache_key": "f70fa9923cba51b1074a"
+  },
+  {
+    "design": "benchmark",
+    "T": 30,
+    "p": 5,
+    "gamma": 1.0,
+    "estimate": 116.64755016778629,
+    "mc_se": 0.14123447146171114,
+    "step": 0.0125,
+    "n_mc": 5000000,
+    "seed": 1000999,
+    "batch_size": 25000,
+    "method": "paired positive forward difference",
+    "common_random_numbers": true,
+    "dgp": {
+      "horizon": 30,
+      "dimension": 5,
+      "gamma": 1.0,
+      "sigma_A": 1.0,
+      "initial_hidden_loading": 0.75,
+      "initial_observation_noise": 0.6,
+      "initial_hidden_plus_probability": 0.5,
+      "policy_intercept": 0.1,
+      "policy_state": 0.35,
+      "policy_previous_action": 0.15,
+      "initial_previous_action": 0.0,
+      "rho_X": 0.65,
+      "beta_A_to_X": 0.2,
+      "sigma_X": 1.0,
+      "hidden_drift": 0.85,
+      "hidden_intercept": 0.0,
+      "hidden_persistence": 1.0,
+      "hidden_x_effect": 0.8,
+      "loading_decay": 0.5,
+      "reward_intercept": 1.0,
+      "reward_state": 1.0,
+      "reward_action": 1.25,
+      "reward_hidden": 0.75,
+      "reward_action_hidden": 0.5,
+      "sigma_R": 1.0,
+      "reward_clip": 10.0
+    },
+    "step_grid": [
+      {
+        "step": 0.1,
+        "estimate": 117.35743032470685,
+        "mc_se": 0.05006449706381905,
+        "difference_to_smallest_step": 0.7098801569205619,
+        "difference_mc_se": 0.13233509206557054
+      },
+      {
+        "step": 0.05,
+        "estimate": 116.95092851334104,
+        "mc_se": 0.07072233816869583,
+        "difference_to_smallest_step": 0.30337834555474785,
+        "difference_mc_se": 0.12246726294461212
+      },
+      {
+        "step": 0.025,
+        "estimate": 116.65712048255723,
+        "mc_se": 0.09978938186157091,
+        "difference_to_smallest_step": 0.009570314770940058,
+        "difference_mc_se": 0.09984570531183957
+      },
+      {
+        "step": 0.0125,
+        "estimate": 116.64755016778629,
+        "mc_se": 0.14123447146171114,
+        "difference_to_smallest_step": 0.0,
+        "difference_mc_se": 0.0
+      }
+    ],
+    "covariance_of_means": [
+      [
+        0.0025064538662531457,
+        0.002485457136757815,
+        0.002467833526122084,
+        0.0024705266016595063
+      ],
+      [
+        0.002485457136757815,
+        0.005001649116047372,
+        0.004968335473569787,
+        0.00497529727598575
+      ],
+      [
+        0.002467833526122084,
+        0.004968335473569787,
+        0.009957920732314416,
+        0.009967965896082301
+      ],
+      [
+        0.0024705266016595063,
+        0.00497529727598575,
+        0.009967965896082301,
+        0.019947175929068896
+      ]
+    ],
+    "note": "Monte Carlo uncertainty is reported separately from finite-step approximation error.",
+    "independent_score_check": {
+      "estimate": 116.69985611392717,
+      "mc_se": 0.11488529703384769,
+      "n_mc": 5000000,
+      "seed": 397138129,
+      "batch_size": 25000,
+      "method": "baseline exact-score derivative",
+      "contribution_variance": 65993.15737277706,
+      "dgp": {
+        "horizon": 30,
+        "dimension": 5,
+        "gamma": 1.0,
+        "sigma_A": 1.0,
+        "initial_hidden_loading": 0.75,
+        "initial_observation_noise": 0.6,
+        "initial_hidden_plus_probability": 0.5,
+        "policy_intercept": 0.1,
+        "policy_state": 0.35,
+        "policy_previous_action": 0.15,
+        "initial_previous_action": 0.0,
+        "rho_X": 0.65,
+        "beta_A_to_X": 0.2,
+        "sigma_X": 1.0,
+        "hidden_drift": 0.85,
+        "hidden_intercept": 0.0,
+        "hidden_persistence": 1.0,
+        "hidden_x_effect": 0.8,
+        "loading_decay": 0.5,
+        "reward_intercept": 1.0,
+        "reward_state": 1.0,
+        "reward_action": 1.25,
+        "reward_hidden": 0.75,
+        "reward_action_hidden": 0.5,
+        "sigma_R": 1.0,
+        "reward_clip": 10.0
+      }
+    },
+    "forward_minus_score_check": -0.05230594614087636,
+    "difference_mc_se": 0.18205990059215213,
+    "cache_key": "bfe294330f35e55109d8"
+  },
+  {
+    "design": "pricing",
+    "T": 8,
+    "p": 6,
+    "gamma": 0.99,
+    "estimate": -4.078693923368235,
+    "mc_se": 0.016333483981982866,
+    "step": 0.0125,
+    "n_mc": 15000000,
+    "seed": 1000999,
+    "batch_size": 25000,
+    "method": "paired positive forward difference",
+    "common_random_numbers": true,
+    "dgp": {
+      "horizon": 8,
+      "gamma": 0.99,
+      "p_min": 1.0,
+      "p_max": 10.0,
+      "sigma_price": 0.7,
+      "sigma_wtp": 1.0,
+      "alpha_min": 0.72,
+      "alpha_max": 0.97,
+      "alpha_scale": 1.1,
+      "r0_mean": 5.2,
+      "r0_std": 0.85,
+      "hidden_ref_wtp_loading": 0.6,
+      "hidden_ref_init_noise": 0.35,
+      "hidden_ref_noise": 0.12,
+      "initial_taste_wtp_loading": 0.35,
+      "initial_taste_noise": 0.25,
+      "mu_intercept": 2.9,
+      "mu_last_price": 0.25,
+      "mu_avg_price": 0.18,
+      "mu_last_revenue": 0.28,
+      "mu_avg_revenue": 0.18,
+      "mu_gap": 0.15,
+      "mu_gap_scale": 2.0,
+      "mu_sin": 0.18,
+      "mu_cos": -0.1,
+      "mu_target_revenue": 2.7,
+      "mu_revenue_scale": 2.2,
+      "mu_margin_from_boundary": 0.55,
+      "beta0": 2.0,
+      "beta_price": -0.72,
+      "beta_ref": 0.78,
+      "beta_gap2": 0.18,
+      "beta_season": 0.2,
+      "beta_price_nonlin": 0.14,
+      "price_sensitivity_wtp_loading": -0.22,
+      "reference_sensitivity_heterogeneity": 1.6,
+      "season_sin_loading": 0.9,
+      "season_cos_loading": -0.5,
+      "season_period": null,
+      "latent_state_persistence": 0.88,
+      "latent_state_noise": 0.22,
+      "latent_state_loading": 0.4
+    },
+    "step_grid": [
+      {
+        "step": 0.1,
+        "estimate": -4.222169603369912,
+        "mc_se": 0.005704656794430244,
+        "difference_to_smallest_step": -0.14347568000167765,
+        "difference_mc_se": 0.015315446488875704
+      },
+      {
+        "step": 0.05,
+        "estimate": -4.152963549821116,
+        "mc_se": 0.008119440822937056,
+        "difference_to_smallest_step": -0.07426962645288171,
+        "difference_mc_se": 0.014195731719791353
+      },
+      {
+        "step": 0.025,
+        "estimate": -4.0980087938565815,
+        "mc_se": 0.011516104867954517,
+        "difference_to_smallest_step": -0.01931487048834679,
+        "difference_mc_se": 0.011591697860650403
+      },
+      {
+        "step": 0.0125,
+        "estimate": -4.078693923368235,
+        "mc_se": 0.016333483981982866,
+        "difference_to_smallest_step": 0.0,
+        "difference_mc_se": 0.0
+      }
+    ],
+    "covariance_of_means": [
+      [
+        3.254310914223914e-05,
+        3.2410526799605074e-05,
+        3.233808307318724e-05,
+        3.2381453489157454e-05
+      ],
+      [
+        3.2410526799605074e-05,
+        6.592531927717678e-05,
+        6.557913811701414e-05,
+        6.559460960328867e-05
+      ],
+      [
+        3.233808307318724e-05,
+        6.557913811701414e-05,
+        0.0001326206713297257,
+        0.00013251795551340475
+      ],
+      [
+        3.2381453489157454e-05,
+        6.559460960328867e-05,
+        0.00013251795551340475,
+        0.0002667826989896909
+      ]
+    ],
+    "note": "Monte Carlo uncertainty is reported separately from finite-step approximation error.",
+    "independent_score_check": {
+      "estimate": -4.082626187419856,
+      "mc_se": 0.012432890055317638,
+      "n_mc": 15000000,
+      "seed": 397138129,
+      "batch_size": 25000,
+      "method": "baseline exact-score derivative",
+      "contribution_variance": 2318.6513269142433,
+      "dgp": {
+        "horizon": 8,
+        "gamma": 0.99,
+        "p_min": 1.0,
+        "p_max": 10.0,
+        "sigma_price": 0.7,
+        "sigma_wtp": 1.0,
+        "alpha_min": 0.72,
+        "alpha_max": 0.97,
+        "alpha_scale": 1.1,
+        "r0_mean": 5.2,
+        "r0_std": 0.85,
+        "hidden_ref_wtp_loading": 0.6,
+        "hidden_ref_init_noise": 0.35,
+        "hidden_ref_noise": 0.12,
+        "initial_taste_wtp_loading": 0.35,
+        "initial_taste_noise": 0.25,
+        "mu_intercept": 2.9,
+        "mu_last_price": 0.25,
+        "mu_avg_price": 0.18,
+        "mu_last_revenue": 0.28,
+        "mu_avg_revenue": 0.18,
+        "mu_gap": 0.15,
+        "mu_gap_scale": 2.0,
+        "mu_sin": 0.18,
+        "mu_cos": -0.1,
+        "mu_target_revenue": 2.7,
+        "mu_revenue_scale": 2.2,
+        "mu_margin_from_boundary": 0.55,
+        "beta0": 2.0,
+        "beta_price": -0.72,
+        "beta_ref": 0.78,
+        "beta_gap2": 0.18,
+        "beta_season": 0.2,
+        "beta_price_nonlin": 0.14,
+        "price_sensitivity_wtp_loading": -0.22,
+        "reference_sensitivity_heterogeneity": 1.6,
+        "season_sin_loading": 0.9,
+        "season_cos_loading": -0.5,
+        "season_period": null,
+        "latent_state_persistence": 0.88,
+        "latent_state_noise": 0.22,
+        "latent_state_loading": 0.4
+      }
+    },
+    "forward_minus_score_check": 0.0039322640516212815,
+    "difference_mc_se": 0.02052704202064455,
+    "cache_key": "c05c8182be8193f18ae8"
+  }
+]

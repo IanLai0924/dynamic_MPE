@@ -1,104 +1,125 @@
-# Dynamic marginal policy effects
+# Replication code
 
-Replication code for [Estimating Dynamic Marginal Policy Effects under Sequential Unconfoundedness](https://arxiv.org/abs/2604.05639), by I-han Lai and Stefan Wager.
+For anonymous review, download [anonymous-code.zip](anonymous-code.zip).
+It contains the complete cleaned code and saved data, including the large
+results CSV that an anonymous mirror may be unable to display directly.
 
-The notebooks study how small changes to a dynamic policy affect long-term welfare. They cover a hidden-state benchmark and a dynamic pricing experiment with unobserved customer heterogeneity and reference-price effects.
+Code and saved results for the dynamic infinitesimal policy effect experiments.
+The two designs are a hidden-state benchmark and a dynamic pricing simulator.
+Both outcome and score learners receive the same full observed history and
+current action. All data are simulated; no external dataset is needed.
 
-## Notebooks
+Before installing, check a freshly extracted submission with the standard-library-only command:
 
-- [T = 2](T%3D2%20.ipynb): hidden-state benchmark with two periods.
-- [T = 3](T%3D3.ipynb): hidden-state benchmark with three periods.
-- [T = 5](T%3D5.ipynb): hidden-state benchmark with five periods.
-- [T = 10](T%3D10.ipynb): hidden-state benchmark with ten periods.
-- [Dynamic pricing](simulator.ipynb): a bounded-price experiment with eight periods.
-
-Each notebook is self-contained and generates its own simulated data. The filename `T=2 .ipynb` includes a space before `.ipynb`; keep the quotes when opening it from the command line.
+```sh
+python3 scripts/check_submission.py --manifest reproducibility/files.json
+```
 
 ## Setup
 
-The notebooks were saved with Python 3.11.5. To create an environment and install the required packages:
+Use Python 3.10 or later. From the extracted code directory:
 
-```bash
-git clone https://github.com/IanLai0924/dynamic_MPE.git
-cd dynamic_MPE
-
-python -m venv .venv
-source .venv/bin/activate
-
-python -m pip install --upgrade pip
-python -m pip install numpy scipy scikit-learn torch matplotlib joblib threadpoolctl jupyterlab
-
-jupyter lab "T=2 .ipynb"
+```sh
+python3 -m venv ../replication-env
+source ../replication-env/bin/activate
+python -m pip install -e .
 ```
 
-On Windows, activate the environment with `.venv\Scripts\activate` instead.
+On Windows, activate `..\replication-env\Scripts\activate` instead. The numerical-library
+versions used for the saved results are in `requirements-validated.txt`.
+For the notebooks, also install `jupyterlab`.
 
-## Running the experiments
+## Check the saved results and reproduce the figures
 
-### Start with a small run
-
-In `T=2 .ipynb`, run the **first code cell only** to load the definitions. Then add a new cell with the following example:
-
-```python
-dgp = POMDPConfig(T=2, p=5)
-learner = LearnerConfig(
-    hidden_dim_q=32,
-    hidden_dim_h=32,
-    epochs_q=5,
-    epochs_h=5,
-)
-mc = MonteCarloConfig(
-    N=500,
-    R=2,
-    n_folds=2,
-    oracle_mc=10_000,
-    n_jobs=1,
-    make_histograms=False,
-)
-
-results = run_monte_carlo(dgp=dgp, learner=learner, mc=mc)
+```sh
+python scripts/verify_results.py
+python scripts/render_manuscript_figures.py
+python -m unittest discover -s tests -v
 ```
 
-This is a setup check, not a configuration for comparing estimator performance. The remaining cells launch larger experiments, so use **Run All** only when you intend to run every configuration.
+The figure command writes `rmse.pdf`, `horizon_feasible.pdf`,
+`4estimators_boxplot.pdf`, and `4estimators_hist.pdf` to `results/`.
+It reads the saved tables and does not train models or alter those tables.
+The RMSE figure uses linear axes with a separate vertical range for each panel.
 
-### Run the full experiments
+`tables/replication_estimates.csv` contains all 109,200 estimator records from
+27,300 replications, including seeds, estimates, standard errors, and intervals.
+`tables/simulation_summary.csv` contains the corresponding 156 summary rows.
+The full training checkpoints are not included in this compact distribution.
 
-**Hidden-state benchmark.** After the definitions cell, each horizon notebook contains six experiment cells covering sample sizes `N = 1000, 2000, 5000` and state dimensions `p = 5, 10`. These cells use 1,000 replications and five cross-fitting folds. Run the configurations you need.
+## Rerun the experiments
 
-**Dynamic pricing.** Open `simulator.ipynb`. Its first cell defines the simulation and estimators; the second runs the experiment and plots the results. The supplied run uses `T = 8`, `N = 5000`, 500 replications, and five folds. Reduce the settings in that cell for an initial check.
+Inspect the exact settings without running simulations:
 
-Both experiments report bias, RMSE, and confidence-interval coverage. The hidden-state notebooks also produce histograms; the pricing notebook produces histograms and boxplots.
-
-### Adjust the configuration
-
-- `POMDPConfig` or `PricingDGPConfig` controls the data-generating process.
-- `LearnerConfig` controls the neural networks and their training settings.
-- `MonteCarloConfig` controls sample size, replications, cross-fitting, oracle approximation, and parallelism.
-
-Full runs train neural networks within each replication and fold. To reduce runtime or memory use, start with smaller `N`, `R`, `oracle_mc`, network widths, and epoch counts, and set `n_jobs=1`.
-
-The code supports CPU execution. The hidden-state notebooks select CUDA when available. In the pricing notebook, CUDA is used only when available, `use_cuda_when_possible=True`, and `n_jobs=1`; parallel runs use CPU workers.
-
-## Estimators
-
-The experiments compare four estimators:
-
-- **Direct:** a plug-in estimator based on estimated continuation values.
-- **SRW:** score reweighting.
-- **ASRW:** augmented score reweighting, the feasible doubly robust estimator.
-- **ASRW with oracle score:** a benchmark using the known policy score in the simulated design.
-
-The oracle target is approximated by finite differences. See the [paper](https://arxiv.org/abs/2604.05639) for the identification results, assumptions, and estimator definitions.
-
-## Citation
-
-```bibtex
-@misc{lai2026dynamicmpe,
-  title         = {Estimating Dynamic Marginal Policy Effects under Sequential Unconfoundedness},
-  author        = {Lai, I-han and Wager, Stefan},
-  year          = {2026},
-  eprint        = {2604.05639},
-  archivePrefix = {arXiv},
-  url           = {https://arxiv.org/abs/2604.05639}
-}
+```sh
+python scripts/run_experiments.py --study all --plan
 ```
+
+First check the installation with the small smoke configuration:
+
+```sh
+python scripts/run_experiments.py --study smoke --output runs --workers 1
+```
+
+Full manuscript runs:
+
+```sh
+python scripts/run_experiments.py --study benchmark --output runs --workers 4
+python scripts/run_experiments.py --study pricing --output runs --workers 4
+python scripts/run_experiments.py --study horizon --output runs --workers 4
+```
+
+- Benchmark: 24 configurations; 1,000 replications each; horizons 2, 3, 5, 10;
+  sample sizes 1,000, 2,000, 5,000; covariate dimensions 5, 10; discount 0.99.
+- Pricing: 500 replications; horizon 8; sample size 5,000; discount 0.99.
+- Horizon study: 14 configurations; 200 replications each; horizons
+  2, 3, 5, 10, 15, 20, 30; sample size 1,000; dimension 5; discounts 1 and 0.99.
+
+Full runs are computationally intensive. Repeating the same command resumes
+completed checkpoints without changing seeds. Use a new output directory if
+you change settings or computational source. To run only an existing benchmark
+horizon, add, for example, `--horizon 2`; its configuration IDs and seeds are
+unchanged. The notebooks provide entry points to the same implementation.
+
+For a live progress page, run this in a separate terminal during a study:
+
+```sh
+python -m dynamic_mpe serve --run-dir runs/benchmark --port 8765
+```
+
+Open `http://127.0.0.1:8765`. The page only reads progress files.
+After all three full studies complete, export their results to a new directory
+and regenerate the manuscript figures:
+
+```sh
+python scripts/export_results.py --runs runs --output reproduced-tables
+python scripts/verify_results.py --tables reproduced-tables
+python scripts/render_manuscript_figures.py --tables reproduced-tables --output reproduced-results
+```
+
+The exporter checks completeness, configurations, seeds, and source hashes, and
+reads one checkpoint at a time. It refuses to overwrite bundled tables or a
+nonempty destination. `python -m dynamic_mpe report --run-dir runs/benchmark`
+also generates that study's diagnostic figures and numerical reports.
+
+## Numerical implementation
+
+The reference is a positive forward difference with step 0.0125, using
+5,000,000 simulated trajectories for each benchmark reference distribution and
+15,000,000 for pricing. Baseline and perturbed trajectories use the same random
+draws. Step comparisons and independent exact-score checks are recorded in
+`tables/reference_step_checks.csv` and `tables/reference_values.json`.
+Monte Carlo standard errors do not bound the remaining finite-step error.
+
+All four estimators share datasets and cross-fitting folds. Direct and both
+ASRW versions use the same fitted outcome regressions; SRW and feasible ASRW use
+the same learned scores. ASRW (oracle score) replaces only the learned score.
+For pricing, the interior indicator is used in both the direct term and the
+score-learning objective; endpoint observations remain in the squared penalty.
+Standard errors use complete trajectory contributions.
+
+The statistical implementation in `src/dynamic_mpe/` and the three manuscript
+configuration files are unchanged from the completed runs.
+`reproducibility/source_manifest.json` records their hashes;
+`reproducibility/experiments.json` supplies the resolved settings and counts.
+The notebook front ends and portable reporting scripts share this implementation.

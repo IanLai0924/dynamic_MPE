@@ -1,0 +1,96 @@
+{
+  "inputs": {
+    "simulation_summary.csv": "73ac084205e12f7ffd70ec718f6d50f18d87cbe4f455acb459fc7659f95edf04",
+    "replication_estimates.csv": "030af5cf7b9019e0dc666496c96f8c0004d41f604a8c8e5561649db201f3d7cf"
+  },
+  "inputs_unchanged": true,
+  "error_bars": "plus/minus 1.96 saved Monte Carlo standard errors",
+  "figures": {
+    "benchmark": {
+      "files": [
+        "rmse.pdf",
+        "rmse.png"
+      ],
+      "configurations": 24,
+      "points": 96,
+      "vertical_scales": "linear, panel-specific, starting at zero",
+      "panel_limits": {
+        "p=5,n=1000": [
+          0.0,
+          2.9040151676045953
+        ],
+        "p=5,n=2000": [
+          0.0,
+          1.2638101478741401
+        ],
+        "p=5,n=5000": [
+          0.0,
+          0.6491644052418373
+        ],
+        "p=10,n=1000": [
+          0.0,
+          6.753334653213883
+        ],
+        "p=10,n=2000": [
+          0.0,
+          3.413916272294452
+        ],
+        "p=10,n=5000": [
+          0.0,
+          1.0685062954231686
+        ]
+      },
+      "all_error_bars_visible": true
+    },
+    "horizon": {
+      "files": [
+        "horizon_feasible.pdf",
+        "horizon_feasible.png"
+      ],
+      "configurations": 14,
+      "points_per_metric": 56,
+      "axis_limits": {
+        "gamma=1,rmse": [
+          0.0,
+          19.47579633572257
+        ],
+        "gamma=1,empirical_sd": [
+          0.0,
+          7.664251749121731
+        ],
+        "gamma=0.99,rmse": [
+          0.0,
+          15.817803397054705
+        ],
+        "gamma=0.99,empirical_sd": [
+          0.0,
+          6.33063728453788
+        ]
+      },
+      "all_error_bars_visible": true
+    },
+    "pricing": {
+      "files": [
+        "4estimators_boxplot.pdf",
+        "4estimators_boxplot.png",
+        "4estimators_hist.pdf",
+        "4estimators_hist.png"
+      ],
+      "replications_per_method": 500,
+      "methods": [
+        "direct",
+        "srw",
+        "asrw",
+        "asrw_oracle_score"
+      ],
+      "reference_estimate": -4.078693923368235,
+      "histogram_bins": 40,
+      "replication_means": {
+        "direct": -3.2464249677080854,
+        "srw": -3.9518021354295407,
+        "asrw": -3.935248712855098,
+        "asrw_oracle_score": -4.097744369410306
+      }
+    }
+  }
+}

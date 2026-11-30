@@ -1,0 +1,23 @@
+{
+  "status": "passed",
+  "statistical_source_hash": "e4c758fffa234d00c5c2dee1bda3ada6f9bb0c3951191bac8656e84c1496bce8",
+  "unchanged_statistical_source_files": 20,
+  "unit_tests_passed": 36,
+  "smoke_configurations": 3,
+  "smoke_replications_completed": 6,
+  "smoke_failures": 0,
+  "saved_full_replications": 27300,
+  "saved_estimator_records_verified": 109200,
+  "summary_rows_verified": 156,
+  "notebook_entry_points_checked": 6,
+  "notebook_saved_outputs": 0,
+  "manuscript_figures_regenerated": 4,
+  "isolated_installation_check": "passed",
+  "full_experiments_rerun_during_packaging": false,
+  "original_numerical_tables_modified": false,
+  "full_checkpoint_export_verified": 27300,
+  "exported_estimator_records_exactly_match_saved_records": true,
+  "exported_summary_metrics_match_within_floating_point_roundoff": true,
+  "rerun_export_verify_render_workflow": "passed",
+  "original_checkpoints_modified": false
+}
