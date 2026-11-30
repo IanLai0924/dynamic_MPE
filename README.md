@@ -9,7 +9,8 @@ The notebooks study how small changes to a dynamic policy affect long-term welfa
 - [T = 2](T%3D2%20.ipynb): hidden-state benchmark with two periods.
 - [T = 3](T%3D3.ipynb): hidden-state benchmark with three periods.
 - [T = 5](T%3D5.ipynb): hidden-state benchmark with five periods.
-- [T = 10 and horizon experiment](T%3D10.ipynb): fixed-horizon benchmark with ten periods, followed by the horizon experiment with T up to 30.
+- [T = 10](T%3D10.ipynb): hidden-state benchmark with ten periods.
+- [Horizon experiment](horizon.ipynb): the same benchmark design over horizons 2 through 30.
 - [Dynamic pricing](simulator.ipynb): a bounded-price experiment with eight periods.
 
 Each notebook is self-contained and generates its own simulated data. Run its first code cell to load the implementation and experiment settings; this cell does not start simulations. The remaining code cells run the selected experiments. The filename `T=2 .ipynb` includes a space before `.ipynb`.
@@ -32,7 +33,7 @@ On Windows, activate the environment with `.venv\Scripts\activate` instead.
 
 ## Running the experiments
 
-**Hidden-state benchmark.** Each horizon notebook has six run cells, covering sample sizes `n = 1000, 2000, 5000` and covariate dimensions `p = 5, 10`. Each configuration uses 1,000 replications and five cross-fitting folds. Run only the cells you need, for example:
+**Hidden-state benchmark.** Each fixed-horizon benchmark notebook has six run cells, covering sample sizes `n = 1000, 2000, 5000` and covariate dimensions `p = 5, 10`. Each configuration uses 1,000 replications and five cross-fitting folds. Run only the cells you need, for example:
 
 ```python
 out = run_configuration(n=1000, p=5, workers=1)
@@ -44,7 +45,7 @@ out = run_configuration(n=1000, p=5, workers=1)
 out = run_pricing(workers=1)
 ```
 
-**Horizon experiment.** Open [T=10.ipynb](T%3D10.ipynb), run the first implementation cell, then go to the **Horizon experiment** section at the end and run its code cell. The six fixed-horizon benchmark run cells in between can be skipped. The horizon cell calls:
+**Horizon experiment.** Open [horizon.ipynb](horizon.ipynb), run the implementation cell, then its experiment cell. The experiment cell calls:
 
 ```python
 out = run_horizon_study(workers=1)
@@ -52,7 +53,7 @@ out = run_horizon_study(workers=1)
 
 This uses the same benchmark design, with `T = 2, 3, 5, 10, 15, 20, 30`, `n = 1000`, `p = 5`, discounts `1` and `0.99`, and 200 replications per configuration.
 
-Horizon summaries and figures are saved under `results/horizon-study/`. The first implementation cell of each other benchmark notebook also defines `run_horizon_study`.
+Horizon summaries and figures are saved under `results/horizon-study/`.
 
 The run cells use the full paper settings and can take substantial time. For a quick installation check, load the first cell and run this separate, reduced configuration:
 
@@ -81,7 +82,7 @@ Results, tables, progress records, and figures are saved under `results/` by def
 
 The experiments compare Direct, SRW, ASRW, and ASRW with oracle score. The last comparator uses the same fitted outcome regressions as feasible ASRW and replaces only the learned score.
 
-Both nuisance learners use the same full observed history and current action. The benchmark uses two-hidden-layer networks of widths 128 for the outcome regression and 96 for the score. Pricing pools stages and uses widths 128, with two hidden layers for the outcome regression and three for the score. The embedded settings also specify the training parameters and seeds.
+Both nuisance learners use the same full observed history and current action. The fixed-horizon benchmark uses two-hidden-layer networks of widths 128 for the outcome regression and 96 for the score. Pricing pools stages and uses widths 128, with two hidden layers for the outcome regression and three for the score. The embedded settings also specify the training parameters and seeds.
 
 The reference uses a right-sided finite difference with step `0.0125`, based on 5,000,000 simulated trajectories for each benchmark reference and 15,000,000 for pricing. Baseline and perturbed trajectories use the same random draws. The code also computes step comparisons and an independent exact-score check. For pricing, the shift is applied to the latent Gaussian price before clipping; the estimator uses the corresponding interior derivative and endpoint scores. Standard errors are computed from complete trajectory contributions.
 
