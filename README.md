@@ -1,125 +1,97 @@
-# Replication code
+# Dynamic infinitesimal policy effects
 
-For anonymous review, download [anonymous-code.zip](anonymous-code.zip).
-It contains the complete cleaned code and saved data, including the large
-results CSV that an anonymous mirror may be unable to display directly.
+Replication code for [Estimating Dynamic Infinitesimal Policy Effects under Sequential Unconfoundedness](https://arxiv.org/abs/2604.05639), by I-han Lai and Stefan Wager.
 
-Code and saved results for the dynamic infinitesimal policy effect experiments.
-The two designs are a hidden-state benchmark and a dynamic pricing simulator.
-Both outcome and score learners receive the same full observed history and
-current action. All data are simulated; no external dataset is needed.
+The notebooks study how small changes to a dynamic policy affect long-term welfare. They cover a hidden-state benchmark and a dynamic pricing experiment with unobserved customer heterogeneity and reference-price effects.
 
-Before installing, check a freshly extracted submission with the standard-library-only command:
+## Notebooks
 
-```sh
-python3 scripts/check_submission.py --manifest reproducibility/files.json
-```
+- [T = 2](T%3D2%20.ipynb): hidden-state benchmark with two periods.
+- [T = 3](T%3D3.ipynb): hidden-state benchmark with three periods.
+- [T = 5](T%3D5.ipynb): hidden-state benchmark with five periods.
+- [T = 10](T%3D10.ipynb): hidden-state benchmark with ten periods, with access to the longer-horizon study.
+- [Dynamic pricing](simulator.ipynb): a bounded-price experiment with eight periods.
+
+Each notebook is self-contained and generates its own simulated data. Run its first code cell to load the implementation and experiment settings; this cell does not start simulations. The remaining code cells run the selected experiments. The filename `T=2 .ipynb` includes a space before `.ipynb`.
 
 ## Setup
 
-Use Python 3.10 or later. From the extracted code directory:
+Use Python 3.11 or later:
 
-```sh
-python3 -m venv ../replication-env
-source ../replication-env/bin/activate
-python -m pip install -e .
+```bash
+git clone https://github.com/IanLai0924/dynamic_MPE.git
+cd dynamic_MPE
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install numpy scipy torch matplotlib jupyterlab
+jupyter lab "T=2 .ipynb"
 ```
 
-On Windows, activate `..\replication-env\Scripts\activate` instead. The numerical-library
-versions used for the saved results are in `requirements-validated.txt`.
-For the notebooks, also install `jupyterlab`.
+On Windows, activate the environment with `.venv\Scripts\activate` instead.
 
-## Check the saved results and reproduce the figures
+## Running the experiments
 
-```sh
-python scripts/verify_results.py
-python scripts/render_manuscript_figures.py
-python -m unittest discover -s tests -v
+**Hidden-state benchmark.** Each horizon notebook has six run cells, covering sample sizes `n = 1000, 2000, 5000` and covariate dimensions `p = 5, 10`. Each configuration uses 1,000 replications and five cross-fitting folds. Run only the cells you need, for example:
+
+```python
+out = run_configuration(n=1000, p=5, workers=1)
 ```
 
-The figure command writes `rmse.pdf`, `horizon_feasible.pdf`,
-`4estimators_boxplot.pdf`, and `4estimators_hist.pdf` to `results/`.
-It reads the saved tables and does not train models or alter those tables.
-The RMSE figure uses linear axes with a separate vertical range for each panel.
+**Dynamic pricing.** Open `simulator.ipynb` and run the implementation cell, followed by the experiment cell. The supplied configuration uses `T = 8`, `n = 5000`, 500 replications, and five folds:
 
-`tables/replication_estimates.csv` contains all 109,200 estimator records from
-27,300 replications, including seeds, estimates, standard errors, and intervals.
-`tables/simulation_summary.csv` contains the corresponding 156 summary rows.
-The full training checkpoints are not included in this compact distribution.
-
-## Rerun the experiments
-
-Inspect the exact settings without running simulations:
-
-```sh
-python scripts/run_experiments.py --study all --plan
+```python
+out = run_pricing(workers=1)
 ```
 
-First check the installation with the small smoke configuration:
+**Longer horizons.** After loading the first cell of a benchmark notebook, run the following in a new cell:
 
-```sh
-python scripts/run_experiments.py --study smoke --output runs --workers 1
+```python
+out = run_horizon_study(workers=1)
 ```
 
-Full manuscript runs:
+This uses the same benchmark design, with `T = 2, 3, 5, 10, 15, 20, 30`, `n = 1000`, `p = 5`, discounts `1` and `0.99`, and 200 replications per configuration.
 
-```sh
-python scripts/run_experiments.py --study benchmark --output runs --workers 4
-python scripts/run_experiments.py --study pricing --output runs --workers 4
-python scripts/run_experiments.py --study horizon --output runs --workers 4
+The run cells use the full paper settings and can take substantial time. For a quick installation check, load the first cell and run this separate, reduced configuration:
+
+```python
+from copy import deepcopy
+from dynamic_mpe.config import fingerprint
+
+check = deepcopy(CONFIGURATIONS[0])
+check["sample_size"] = 40
+check["replications"] = 2
+check["folds"] = 2
+check["training"].update(epochs_q=1, epochs_h=1, patience=1, batch_size=40)
+check["reference"].update(n_mc=200, batch_size=100, steps=[0.0125])
+check["config_id"] = "installation-check-" + fingerprint(
+    {key: value for key, value in check.items() if key != "config_id"}
+)
+
+out = run_suite(SUITE, [check], "installation-check/" + check["config_id"], workers=1)
 ```
 
-- Benchmark: 24 configurations; 1,000 replications each; horizons 2, 3, 5, 10;
-  sample sizes 1,000, 2,000, 5,000; covariate dimensions 5, 10; discount 0.99.
-- Pricing: 500 replications; horizon 8; sample size 5,000; discount 0.99.
-- Horizon study: 14 configurations; 200 replications each; horizons
-  2, 3, 5, 10, 15, 20, 30; sample size 1,000; dimension 5; discounts 1 and 0.99.
+This check does not reproduce the paper's results. To change the full-run settings, edit the corresponding entry in `CONFIGURATIONS` and use a new output directory. The default runs use CPU; `workers` controls the number of independent replication processes.
 
-Full runs are computationally intensive. Repeating the same command resumes
-completed checkpoints without changing seeds. Use a new output directory if
-you change settings or computational source. To run only an existing benchmark
-horizon, add, for example, `--horizon 2`; its configuration IDs and seeds are
-unchanged. The notebooks provide entry points to the same implementation.
+Results, tables, progress records, and figures are saved under `results/` by default. Each run has a separate directory. Repeating a command with the same settings resumes its completed replications. Pass `output_dir` to choose another location.
 
-For a live progress page, run this in a separate terminal during a study:
+## Estimators and implementation
 
-```sh
-python -m dynamic_mpe serve --run-dir runs/benchmark --port 8765
+The experiments compare Direct, SRW, ASRW, and ASRW with oracle score. The last comparator uses the same fitted outcome regressions as feasible ASRW and replaces only the learned score.
+
+Both nuisance learners use the same full observed history and current action. The benchmark uses two-hidden-layer networks of widths 128 for the outcome regression and 96 for the score. Pricing pools stages and uses widths 128, with two hidden layers for the outcome regression and three for the score. The embedded settings also specify the training parameters and seeds.
+
+The reference uses a right-sided finite difference with step `0.0125`, based on 5,000,000 simulated trajectories for each benchmark reference and 15,000,000 for pricing. Baseline and perturbed trajectories use the same random draws. The code also computes step comparisons and an independent exact-score check. For pricing, the shift is applied to the latent Gaussian price before clipping; the estimator uses the corresponding interior derivative and endpoint scores. Standard errors are computed from complete trajectory contributions.
+
+## Citation
+
+```bibtex
+@misc{lai2026dynamicmpe,
+  title         = {Estimating Dynamic Infinitesimal Policy Effects under Sequential Unconfoundedness},
+  author        = {Lai, I-han and Wager, Stefan},
+  year          = {2026},
+  eprint        = {2604.05639},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/2604.05639}
+}
 ```
-
-Open `http://127.0.0.1:8765`. The page only reads progress files.
-After all three full studies complete, export their results to a new directory
-and regenerate the manuscript figures:
-
-```sh
-python scripts/export_results.py --runs runs --output reproduced-tables
-python scripts/verify_results.py --tables reproduced-tables
-python scripts/render_manuscript_figures.py --tables reproduced-tables --output reproduced-results
-```
-
-The exporter checks completeness, configurations, seeds, and source hashes, and
-reads one checkpoint at a time. It refuses to overwrite bundled tables or a
-nonempty destination. `python -m dynamic_mpe report --run-dir runs/benchmark`
-also generates that study's diagnostic figures and numerical reports.
-
-## Numerical implementation
-
-The reference is a positive forward difference with step 0.0125, using
-5,000,000 simulated trajectories for each benchmark reference distribution and
-15,000,000 for pricing. Baseline and perturbed trajectories use the same random
-draws. Step comparisons and independent exact-score checks are recorded in
-`tables/reference_step_checks.csv` and `tables/reference_values.json`.
-Monte Carlo standard errors do not bound the remaining finite-step error.
-
-All four estimators share datasets and cross-fitting folds. Direct and both
-ASRW versions use the same fitted outcome regressions; SRW and feasible ASRW use
-the same learned scores. ASRW (oracle score) replaces only the learned score.
-For pricing, the interior indicator is used in both the direct term and the
-score-learning objective; endpoint observations remain in the squared penalty.
-Standard errors use complete trajectory contributions.
-
-The statistical implementation in `src/dynamic_mpe/` and the three manuscript
-configuration files are unchanged from the completed runs.
-`reproducibility/source_manifest.json` records their hashes;
-`reproducibility/experiments.json` supplies the resolved settings and counts.
-The notebook front ends and portable reporting scripts share this implementation.
